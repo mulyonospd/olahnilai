@@ -885,13 +885,65 @@
                 height: 190px !important;
             }
         }
+
+        /* ==================== TOAST SUKSES & ICON COPY KODE AKSES (DEV) ==================== */
+        .toast-notif.toast-success { background: var(--success); }
+
+        .access-code-cell {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-copy-school {
+            width: 28px;
+            min-width: 28px;
+            height: 28px;
+            padding: 0;
+            border-radius: 7px;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.35);
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+        [data-theme="dark"] .btn-copy-school {
+            background: rgba(96, 165, 250, 0.14);
+            color: #60a5fa;
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+        .btn-copy-school:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        .btn-copy-school:active {
+            transform: scale(0.92);
+        }
+        .btn-copy-school.copied {
+            background: var(--success) !important;
+            color: #ffffff !important;
+            border-color: var(--success) !important;
+        }
+
+        /* ==================== SEMBUNYIKAN QR CODE REGISTER DI TAMPILAN HP ==================== */
+        /* Hanya tampil di Laptop/PC atau HP dengan mode Desktop View (viewport >= 951px) */
+        @media (max-width: 950px) {
+            .register-qr-section {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
     
     <!-- ==================== NOTIFIKASI TOAST VALIDASI ==================== -->
     <div id="toastNotif" class="toast-notif">
-        <span>⚠️</span>
+        <span id="toastIcon">⚠️</span>
         <span id="toastMsg">Peringatan Validasi!</span>
     </div>
 
@@ -1391,9 +1443,12 @@
         }
 
         /* ==================== VALIDASI INPUT, PESAN & NOTIFIKASI TOAST ==================== */
-        function showToast(msg) {
+        function showToast(msg, isSuccess = false) {
             const toast = document.getElementById('toastNotif');
+            const iconEl = document.getElementById('toastIcon');
             document.getElementById('toastMsg').innerText = msg;
+            toast.classList.toggle('toast-success', !!isSuccess);
+            if (iconEl) iconEl.innerText = isSuccess ? '✅' : '⚠️';
             toast.classList.add('show');
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
@@ -2476,7 +2531,17 @@
                         <td style="text-align:center; color: var(--text-muted);">${startIdx + index + 1}</td>
                         <td><strong style="color: var(--text-dark);">${s.name}</strong></td>
                         <td style="text-align:center;">${s.tingkat}</td>
-                        <td style="text-align:center;"><span class="badge-code">${s.access_code}</span></td>
+                        <td style="text-align:center;">
+                            <div class="access-code-cell">
+                                <span class="badge-code">${s.access_code}</span>
+                                <button type="button" class="btn-copy-school" onclick="copySchoolAccountInfo('${s.id}', this)" title="Salin Informasi Akun Sekolah" aria-label="Salin Informasi Akun Sekolah">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
                         <td style="text-align:center;">${tokenDisplay}</td>
                         <td style="text-align:center;">${s.is_free ? '<span class="badge badge-free">Free</span>' : '<span class="badge badge-premium">Premium</span>'}</td>
                         <td style="text-align:center; font-weight:bold;">${s.max_rombel}</td>
@@ -2499,6 +2564,70 @@
             
             syncCheckAllPageBox(paginated);
             updateActionButtons();
+        }
+
+        /* ==================== SALIN INFORMASI AKUN SEKOLAH (DASHBOARD DEV) ==================== */
+        async function copySchoolAccountInfo(schoolId, btnEl) {
+            const s = allSchools.find(item => item.id === schoolId);
+            if (!s) {
+                showToast('Data sekolah tidak ditemukan!');
+                return;
+            }
+
+            const formattedText =
+                `Informasi Akun Aplikasi Olah Nilai\n` +
+                `Link = https://mulyonospd.github.io/olahnilai/\n` +
+                `Nama Sekolah = ${s.name || '-'}\n` +
+                `Tingkat = ${s.tingkat || '-'}\n` +
+                `Kode Akses = ${s.access_code || '-'}\n` +
+                `Token = ${s.admin_token || '-'}\n` +
+                `Terimakasih sudah menggunakan aplikasi Olah Nilai semoga bemanfaat ....`;
+
+            let copiedOk = false;
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(formattedText);
+                    copiedOk = true;
+                } catch (err) {
+                    copiedOk = false;
+                }
+            }
+
+            if (!copiedOk) {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = formattedText;
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.top = '-9999px';
+                tempTextarea.style.left = '-9999px';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.focus();
+                tempTextarea.select();
+                try {
+                    copiedOk = document.execCommand('copy');
+                } catch (err) {
+                    copiedOk = false;
+                }
+                document.body.removeChild(tempTextarea);
+            }
+
+            if (!copiedOk) {
+                showToast('Gagal menyalin data sekolah. Coba ulangi.');
+                return;
+            }
+
+            if (btnEl) {
+                const originalIcon = btnEl.dataset.originalIcon || btnEl.innerHTML;
+                btnEl.dataset.originalIcon = originalIcon;
+                btnEl.classList.add('copied');
+                btnEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+                if (btnEl._copyResetTimer) clearTimeout(btnEl._copyResetTimer);
+                btnEl._copyResetTimer = setTimeout(() => {
+                    btnEl.classList.remove('copied');
+                    btnEl.innerHTML = btnEl.dataset.originalIcon;
+                }, 1600);
+            }
+
+            showToast(`Informasi akun ${s.name} berhasil disalin!`, true);
         }
 
         function prevPage() { if(currentPage > 1) { currentPage--; renderTableSekolah(); } }
