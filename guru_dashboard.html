@@ -42,6 +42,9 @@
             --input-bg: #0f172a;
             --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
             --scrollbar-thumb: #475569;
+            /* KETERANGAN: Warna solid header kolom tabel agar tidak tembus saat scroll */
+            --table-th-bg: #0f172a;
+            --table-th-hover-bg: #1e293b;
         }
 
         [data-theme="light"] {
@@ -70,6 +73,9 @@
             --input-bg: #ffffff;
             --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
             --scrollbar-thumb: #94a3b8;
+            /* KETERANGAN: Warna solid header kolom tabel mode terang */
+            --table-th-bg: #e2e8f0;
+            --table-th-hover-bg: #cbd5e1;
         }
 
         /* =====================================================================
@@ -129,17 +135,6 @@
             color: #ffffff;
             box-shadow: var(--shadow-card);
             flex-shrink: 0;
-        }
-
-        /* KETERANGAN: Pembungkus judul & tombol logout mobile agar sebaris di layar kecil */
-        .header-top-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-logout-mobile {
-            display: none;
         }
 
         .brand-area h1 {
@@ -358,7 +353,7 @@
         }
 
         thead th {
-            background: var(--card-header-bg);
+            background: var(--table-th-bg);
             color: var(--text-main);
             font-weight: 700;
             text-align: left;
@@ -378,7 +373,7 @@
         }
 
         thead th.sortable-th:hover {
-            background: var(--primary-soft);
+            background: var(--table-th-hover-bg);
             color: var(--primary);
         }
 
@@ -622,11 +617,6 @@
             color: var(--text-muted);
             font-weight: 600;
             white-space: nowrap;
-        }
-
-        /* KETERANGAN: Teks ringkas data guru khusus tampilan mobile (disembunyikan di desktop) */
-        .footer-mobile-info {
-            display: none;
         }
 
         .theme-toggle-footer {
@@ -1167,6 +1157,34 @@
         .toast.error { border-color: var(--danger); border-left-color: var(--danger); }
         .toast.success { border-color: var(--success); border-left-color: var(--success); }
 
+        /* KETERANGAN: Info ringkas guru khusus tampilan mobile (disembunyikan di desktop) */
+        .guru-mobile-glow {
+            display: none;
+        }
+
+        /* KETERANGAN: Animasi efek menyala teks info guru di footer mobile (selaras tema gelap & terang) */
+        @keyframes guruGlowDark {
+            0%, 100% {
+                color: #e0f2fe;
+                text-shadow: 0 0 6px rgba(59, 130, 246, 0.9), 0 0 14px rgba(96, 165, 250, 0.6);
+            }
+            50% {
+                color: #93c5fd;
+                text-shadow: 0 0 10px rgba(59, 130, 246, 1), 0 0 22px rgba(56, 189, 248, 0.75);
+            }
+        }
+
+        @keyframes guruGlowLight {
+            0%, 100% {
+                color: #1d4ed8;
+                text-shadow: 0 0 6px rgba(37, 99, 235, 0.42), 0 0 12px rgba(59, 130, 246, 0.25);
+            }
+            50% {
+                color: #2563eb;
+                text-shadow: 0 0 10px rgba(37, 99, 235, 0.65), 0 0 18px rgba(96, 165, 250, 0.4);
+            }
+        }
+
         /* =====================================================================
            8. RESPONSIF LAYAR TABLET & HP
            ===================================================================== */
@@ -1202,66 +1220,43 @@
         }
 
         /* =====================================================================
-           8B. REVISI TAMPILAN MOBILE VIEW (LAYAR HP <= 768px)
-               - Header terkunci di atas, judul & tombol Logout (tanpa icon) sebaris
-               - Padding vertikal 3 panel dipersempit agar tidak terlalu tinggi
-               - Panel Wali Kelas: tampilan 5 baris + scroll atas-bawah, isi 1 baris (nowrap)
-               - Panel Input TP: semua kolom baris 1 baris tanpa wrap teks
-               - Footer terkunci di bawah, tombol tema 1 icon, info guru diperpendek
+           8B. REVISI TAMPILAN KHUSUS LAYAR HP (MOBILE VIEW <= 768px)
+               - Header terkunci di atas, judul & Logout sebaris tanpa ikon, badge periode disembunyikan
+               - Panel 1 (Wali Kelas): view 5 baris + scroll vertikal + 1 baris tanpa wrap teks
+               - Panel 2 (Input TP): semua kolom baris tanpa wrap teks
+               - Padding vertikal 3 panel dipersempit agar ringkas
+               - Footer terkunci di bawah, tombol tema 1 ikon, info guru ringkas menyala di tengah
            ===================================================================== */
         @media (max-width: 768px) {
-            html, body {
-                height: auto;
-                min-height: 100%;
-                overflow-x: clip;
-            }
-
             .app-shell {
-                height: auto;
-                min-height: 100vh;
-                min-height: 100dvh;
-                overflow: visible;
-                padding: 0;
-                gap: 0;
+                padding: 62px 10px 56px 10px;
+                gap: 10px;
             }
 
-            /* Header terkunci di bagian atas saat scroll atas-bawah */
+            /* Header terkunci di bagian atas layar saat scroll atas-bawah */
             .dashboard-header {
-                position: sticky;
+                position: fixed;
                 top: 0;
-                z-index: 200;
-                width: 100%;
-                flex-direction: column;
-                align-items: stretch;
+                left: 0;
+                right: 0;
+                z-index: 900;
+                border-radius: 0;
+                padding: 8px 12px;
+                gap: 8px;
                 flex-wrap: nowrap;
-                gap: 6px;
-                padding: 9px 12px;
-                border-radius: 0 0 12px 12px;
-            }
-
-            /* Baris judul dan tombol Logout selalu sebaris walau di layar HP kecil */
-            .header-top-row {
-                display: flex;
                 justify-content: space-between;
                 align-items: center;
-                flex-wrap: nowrap;
-                gap: 8px;
-                width: 100%;
             }
-
             .brand-area {
                 min-width: 0;
                 flex: 1;
             }
-
             .brand-area h1 {
-                font-size: 1.04rem;
-                line-height: 1.15;
+                font-size: clamp(0.95rem, 4.2vw, 1.14rem);
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
-
             .brand-area .school-subtitle {
                 font-size: 0.74rem;
                 margin-top: 1px;
@@ -1269,256 +1264,191 @@
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
-
-            /* Tombol Logout mobile tanpa icon (hanya teks Logout) */
-            .btn-logout-desktop {
+            .header-right {
+                width: auto;
+                flex-shrink: 0;
+                flex-wrap: nowrap;
+                gap: 6px;
+            }
+            /* Sembunyikan tahun pelajaran & semester aktif di layar HP */
+            .academic-badge {
+                display: none !important;
+            }
+            /* Tombol Logout tanpa ikon (teks Logout saja) & tetap sebaris dengan judul */
+            .btn-logout {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+                flex-shrink: 0;
+            }
+            .btn-logout .logout-icon {
                 display: none !important;
             }
 
-            .btn-logout-mobile {
-                display: inline-flex;
-                flex-shrink: 0;
-                padding: 5px 12px;
-                font-size: 0.78rem;
-                border-radius: 7px;
-            }
-
-            .header-right {
-                width: 100%;
-                justify-content: flex-start;
-                gap: 6px;
-            }
-
-            .academic-badge {
-                width: 100%;
-                font-size: 0.73rem;
-                padding: 4px 9px;
-                border-radius: 7px;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            /* Padding vertikal 3 panel dipersempit agar ringkas & tidak terlalu tinggi */
+            /* Padding vertikal 3 panel dipersempit agar tidak terlalu tinggi */
             .panels-grid {
-                grid-template-columns: 1fr;
                 gap: 10px;
-                padding: 8px 10px;
-                flex: 1;
             }
-
-            .panel-card {
-                border-radius: 12px;
-                max-height: none;
-            }
-
             .panel-header {
-                padding: 7px 11px;
+                padding: 8px 12px;
                 gap: 8px;
             }
-
             .panel-title {
-                font-size: 0.92rem;
-                gap: 6px;
+                font-size: 0.94rem;
             }
-
             .panel-body {
-                padding: 8px 11px;
-                gap: 7px;
-                max-height: none;
-            }
-
-            .panel-footer {
-                padding: 7px 11px;
+                padding: 8px 12px;
                 gap: 8px;
+                max-height: none;
+                overflow-y: visible;
             }
-
-            .panel-footer button,
-            .panel-footer .btn {
-                padding: 7px 12px;
-                font-size: 0.82rem;
+            .panel-footer {
+                padding: 8px 12px;
             }
-
             .info-box {
                 padding: 7px 10px;
                 gap: 6px;
-                border-radius: 8px;
             }
-
             .walas-label {
-                font-size: 0.84rem;
+                font-size: 0.86rem;
             }
-
             .walas-label strong {
-                font-size: 0.9rem;
+                font-size: 0.92rem;
             }
-
             .section-heading {
-                font-size: 0.83rem;
+                font-size: 0.84rem;
                 padding-bottom: 4px;
             }
-
             .mapping-list {
                 gap: 6px;
             }
-
             .mapping-item {
                 padding: 7px 10px;
-                border-radius: 8px;
             }
-
             .mapping-item-header {
                 margin-bottom: 3px;
             }
-
             .mapping-mapel-name {
                 font-size: 0.84rem;
             }
-
             .mapping-tingkat-line {
-                font-size: 0.77rem;
-                line-height: 1.4;
+                font-size: 0.78rem;
+                line-height: 1.38;
+            }
+            table {
+                font-size: 0.78rem;
+            }
+            thead th {
+                padding: 6px 8px;
+            }
+            tbody td {
+                padding: 5px 8px;
+            }
+            .rekap-table th,
+            .rekap-table td {
+                padding: 5px 6px;
             }
 
-            .empty-state {
-                padding: 12px 10px;
-                font-size: 0.8rem;
-            }
-
-            .table-wrap {
+            /* Panel 1 (Wali Kelas): view 5 baris + scroll atas-bawah + isi 1 baris tanpa wrap teks */
+            .walas-table-wrap {
+                max-height: 194px;
+                overflow-y: auto;
+                overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
             }
-
-            .badge {
+            .walas-table-wrap thead tr,
+            .walas-table-wrap tbody tr {
+                height: 32px;
+            }
+            .walas-table-wrap th,
+            .walas-table-wrap td:not([colspan]) {
+                white-space: nowrap;
+            }
+            .walas-table-wrap .badge {
                 padding: 2px 7px;
                 font-size: 0.7rem;
             }
 
-            /* Panel 1 (Wali Kelas): View dibatasi 5 baris mapel + scroll atas-bawah, isi 1 baris (tanpa wrap) */
-            .walas-table-wrap {
-                max-height: 194px; /* 1 baris header (32px) + 5 baris data (5 x 32px) + 2px border */
-                overflow-y: auto;
-                overflow-x: auto;
-            }
-
-            .walas-table thead tr,
-            .walas-table tbody tr {
-                height: 32px;
-            }
-
-            .walas-table th,
-            .walas-table td {
+            /* Panel 2 (Input TP): semua kolom baris tanpa wrap teks */
+            .tp-table-wrap th,
+            .tp-table-wrap td:not([colspan]) {
                 white-space: nowrap;
-                padding: 5px 8px;
-                font-size: 0.77rem;
-                line-height: 1.2;
             }
 
-            .walas-table td[colspan] {
-                white-space: normal;
-            }
-
-            /* Panel 2 (Input TP): Semua kolom baris tabel 1 baris penuh tanpa wrap teks */
-            .tp-summary-table th,
-            .tp-summary-table td {
-                white-space: nowrap;
-                padding: 5px 8px;
-                font-size: 0.77rem;
-                line-height: 1.2;
-            }
-
-            .tp-summary-table td[colspan] {
-                white-space: normal;
-            }
-
-            /* Panel 3 (Rekap Nilai): Padding sel tabel dipersempit selaras panel lain */
-            .rekap-table th,
-            .rekap-table td {
-                padding: 5px 7px;
-                font-size: 0.77rem;
-            }
-
-            /* Footer terkunci di bagian bawah layar dalam 1 baris ringkas */
+            /* Footer terkunci di bagian bawah layar */
             .dashboard-footer {
-                position: sticky;
+                position: fixed;
                 bottom: 0;
-                z-index: 200;
-                width: 100%;
+                left: 0;
+                right: 0;
+                z-index: 900;
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+                border-bottom: none;
                 flex-direction: row;
-                flex-wrap: nowrap;
                 align-items: center;
                 justify-content: space-between;
-                gap: 8px;
-                padding: 6px 10px;
+                flex-wrap: nowrap;
+                padding: 5px 10px;
                 min-height: 44px;
-                border-radius: 12px 12px 0 0;
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
+                gap: 8px;
             }
-
             .footer-left {
                 width: auto;
                 flex-shrink: 0;
-                gap: 0;
             }
-
-            /* Tombol ganti tema khusus mobile menjadi 1 icon saja (bulan / matahari) */
+            /* Tombol ganti tema khusus 1 ikon (matahari / bulan) */
             .theme-toggle-footer {
-                width: 32px;
-                height: 32px;
+                width: 34px;
+                height: 34px;
                 padding: 0;
                 border-radius: 50%;
                 justify-content: center;
-                font-size: 0.96rem;
+                font-size: 1rem;
                 gap: 0;
             }
-
-            .theme-toggle-footer #themeText {
+            #themeText {
                 display: none;
             }
-
             .footer-center {
                 flex: 1;
                 min-width: 0;
                 width: auto;
-                justify-content: flex-start;
-                text-align: left;
+                justify-content: center;
+                text-align: center;
             }
-
-            /* Sembunyikan teks footer panjang desktop, tampilkan info guru ringkas 1 baris */
-            .welcome-text,
-            .welcome-meta {
+            /* Sembunyikan teks footer desktop, tampilkan info ringkas menyala di tengah */
+            #welcomeMessage,
+            #guruInfoMeta {
                 display: none;
             }
-
-            .footer-mobile-info {
+            .guru-mobile-glow {
                 display: block;
-                width: 100%;
-                font-size: 0.78rem;
-                font-weight: 700;
-                color: var(--text-main);
+                font-size: clamp(0.68rem, 3vw, 0.8rem);
+                font-weight: 800;
+                letter-spacing: 0.15px;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
+                max-width: 100%;
+                padding: 2px 4px;
+                animation: guruGlowDark 2.6s ease-in-out infinite;
             }
-
+            [data-theme="light"] .guru-mobile-glow {
+                animation: guruGlowLight 2.6s ease-in-out infinite;
+            }
             .footer-right {
                 width: auto;
+                min-width: 34px;
                 flex-shrink: 0;
                 justify-content: flex-end;
-                gap: 0;
+                gap: 6px;
             }
-
-            .footer-right.mobile-empty {
-                display: none;
-            }
-
             button.btn-traktir-kopi {
-                height: 28px;
+                height: 30px;
                 padding: 0 9px;
                 font-size: 0.72rem;
             }
-
             .toast {
                 bottom: 54px;
                 right: 10px;
@@ -1537,22 +1467,16 @@
 
     <!-- A. HEADER APLIKASI -->
     <header class="dashboard-header">
-        <div class="header-top-row">
-            <div class="brand-area">
-                <h1>Sistem Nilai Pro</h1>
-                <div class="school-subtitle" id="schoolNameDisplay">Memuat Nama Sekolah...</div>
-            </div>
-            <!-- KETERANGAN: Tombol Logout mobile tanpa icon agar selalu sebaris dengan judul -->
-            <button type="button" class="btn-danger btn-logout-mobile" onclick="openLogoutModal()">
-                Logout
-            </button>
+        <div class="brand-area">
+            <h1>Sistem Nilai Pro</h1>
+            <div class="school-subtitle" id="schoolNameDisplay">Memuat Nama Sekolah...</div>
         </div>
         <div class="header-right">
             <div class="academic-badge" id="academicPeriodDisplay">
                 📅 Memuat Tahun Ajaran & Semester...
             </div>
-            <button type="button" class="btn-danger btn-logout-desktop" onclick="openLogoutModal()">
-                🚪 Logout
+            <button type="button" class="btn-danger btn-logout" onclick="openLogoutModal()">
+                <span class="logout-icon">🚪</span> Logout
             </button>
         </div>
     </header>
@@ -1587,7 +1511,7 @@
                         <span class="badge badge-neutral" id="walasMapelCountBadge">0 Mapel</span>
                     </div>
                     <div class="table-wrap walas-table-wrap">
-                        <table class="walas-table">
+                        <table>
                             <thead>
                                 <tr>
                                     <th class="text-center" style="width:38px;">No</th>
@@ -1644,8 +1568,8 @@
                         <span>Tujuan Pembelajaran</span>
                         <span class="badge badge-neutral">Maks. 10 TP / Tingkat</span>
                     </div>
-                    <div class="table-wrap">
-                        <table class="tp-summary-table">
+                    <div class="table-wrap tp-table-wrap">
+                        <table>
                             <thead>
                                 <tr>
                                     <th class="text-center" style="width:36px;">No</th>
@@ -1733,12 +1657,10 @@
             <div class="welcome-text" id="welcomeMessage">
                 Selamat Datang, Bapak/Ibu Guru...
             </div>
-            <!-- KETERANGAN: Informasi guru ringkas khusus layar HP (Nama ; Kode ; Jumlah Rombel) -->
-            <div class="footer-mobile-info" id="guruInfoMobile">
-                Memuat data guru...
-            </div>
+            <!-- KETERANGAN: Info ringkas guru khusus tampilan mobile (efek menyala selaras tema) -->
+            <div class="guru-mobile-glow" id="guruMobileCompactInfo">Memuat data guru...</div>
         </div>
-        <div class="footer-right" id="footerRightBox">
+        <div class="footer-right">
             <div class="welcome-meta" id="guruInfoMeta">
                 Menyinkronkan data pembelajaran...
             </div>
@@ -2202,7 +2124,11 @@
         document.getElementById('schoolNameDisplay').textContent = schoolName;
         document.getElementById('welcomeMessage').innerHTML =
             `${getGreetingByTime()}, Bapak/Ibu Guru <span>${escapeHtml(fullName)}</span>`;
-        updateMobileFooterInfo(fullName, state.guruSession.code || '-', 0);
+        // KETERANGAN: Set tampilan awal info ringkas guru untuk mobile footer
+        const initCompactEl = document.getElementById('guruMobileCompactInfo');
+        if (initCompactEl) {
+            initCompactEl.textContent = `${fullName} ; Kode ${state.guruSession.code || '-'} ; 0 Rombel`;
+        }
 
         // KETERANGAN: Set visibilitas awal tombol Traktir Kopi dari sesi bila tersedia (akan diverifikasi ulang dari tabel schools)
         if (typeof state.guruSession.is_free === 'boolean') {
@@ -2510,10 +2436,13 @@
                 }
             }
 
-            // Update info ringkas di footer (desktop & format pendek mobile)
+            // Update info ringkas di footer (Desktop & Mobile)
             document.getElementById('guruInfoMeta').textContent =
                 `Kode Guru: ${state.guruRecord.code || '-'} • Total Rombel Diampu: ${state.myAssignments.length}`;
-            updateMobileFooterInfo(displayGuruName, state.guruRecord.code || '-', state.myAssignments.length);
+            const compactInfoEl = document.getElementById('guruMobileCompactInfo');
+            if (compactInfoEl) {
+                compactInfoEl.textContent = `${displayGuruName} ; Kode ${state.guruRecord.code || '-'} ; ${state.myAssignments.length} Rombel`;
+            }
 
             // 5.7 Render Ketiga Panel
             renderPanel1WaliKelas();
@@ -4693,28 +4622,13 @@
     // 10. FITUR TRAKTIR KOPI PENGEMBANG (KHUSUS AKUN SEKOLAH FREE)
     //     Tombol & Pop-up identik dengan halaman Admin Dashboard
     // =========================================================================
-    // KETERANGAN: Format info guru pendek khusus footer mobile (contoh: Mulyono, S.Pd ; MO- ; 6 Rombel)
-    function updateMobileFooterInfo(guruName, guruCode, rombelCount) {
-        const mobileEl = document.getElementById('guruInfoMobile');
-        if (!mobileEl) return;
-        const safeName = guruName || 'Guru';
-        const safeCode = guruCode || '-';
-        const count = Number.isFinite(Number(rombelCount)) ? Number(rombelCount) : 0;
-        const text = `${safeName} ; ${safeCode} ; ${count} Rombel`;
-        mobileEl.textContent = text;
-        mobileEl.title = text;
-    }
-
     function updateTraktirKopiVisibility(isFree) {
         const btnTraktir = document.getElementById('btnTraktirKopi');
-        const footerRight = document.getElementById('footerRightBox');
         if (!btnTraktir) return;
         if (isFree === true) {
             btnTraktir.classList.remove('hidden');
-            if (footerRight) footerRight.classList.remove('mobile-empty');
         } else {
             btnTraktir.classList.add('hidden');
-            if (footerRight) footerRight.classList.add('mobile-empty');
         }
     }
 
