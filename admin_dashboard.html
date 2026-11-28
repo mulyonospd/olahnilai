@@ -426,7 +426,8 @@
         .matrix-legend { margin-top: auto; padding-top: 12px; font-size: 0.8rem; display: flex; gap: 15px; color: var(--text-muted); flex-wrap: wrap; }
         #varGlobalPanel { margin-bottom: 0; align-self: start; }
         @media (max-width: 1100px) {
-            .layout-75-25 { grid-template-columns: 1fr; align-items: start; }
+            /* KETERANGAN: Gunakan minmax(0, 1fr) agar panel dashboard selalu menyesuaikan lebar layar tanpa melebar */
+            .layout-75-25 { grid-template-columns: minmax(0, 1fr); align-items: start; }
             .home-left-col { min-height: auto; }
             .matrix-card { margin-bottom: 16px; }
             .matrix-table-scroll { max-height: 500px; }
@@ -879,16 +880,23 @@ input[type="number"] {
             }
 
             /* HALAMAN UTAMA (HP): Panel 3 Tombol + Judul Master Data Administrasi rata tengah & STICKY sampai Variabel Global */
+            /* KETERANGAN: Kunci lebar grid, panel 3 tombol, dan panel matriks agar pas lebar layar HP; scroll horizontal hanya di dalam tabel matriks */
             .home-left-col {
                 display: contents !important;
             }
             .layout-75-25 {
+                grid-template-columns: minmax(0, 1fr) !important;
+                width: 100%;
+                max-width: 100%;
                 gap: 12px;
             }
             .master-admin-card {
                 position: sticky !important;
                 top: var(--mobile-sticky-top, 64px);
                 z-index: 880;
+                width: 100%;
+                max-width: 100%;
+                min-width: 0 !important;
                 padding: 10px 12px !important;
                 margin-bottom: 0 !important;
                 backdrop-filter: blur(12px);
@@ -901,7 +909,17 @@ input[type="number"] {
                 padding-bottom: 6px !important;
             }
             .matrix-card {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0 !important;
                 margin-bottom: 0 !important;
+            }
+            .matrix-table-scroll {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
             }
 
             /* HALAMAN UTAMA (HP): Persempit padding vertikal Variabel Global agar ringkas */
@@ -1008,10 +1026,21 @@ input[type="number"] {
                 font-size: 0.73rem;
                 margin-bottom: 3px;
             }
-            .mapel-form-grid input {
+            /* KETERANGAN: Terapkan tinggi 36px hanya pada input teks Nama/Kode Mapel agar checkbox tetap persegi */
+            .mapel-field-nama input,
+            .mapel-field-kode input {
                 height: 36px;
                 font-size: 0.82rem;
                 padding: 4px 8px;
+            }
+            /* KETERANGAN: Kunci bentuk kotak persegi 18x18px untuk seluruh tombol ceklist di halaman Manajemen Mapel */
+            #mapelSection input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+                min-width: 18px;
+                min-height: 18px;
+                flex-shrink: 0;
+                padding: 0;
             }
             .mapel-field-submit .btn-simpan-responsive {
                 width: auto;
@@ -1021,11 +1050,7 @@ input[type="number"] {
                 font-size: 0.82rem;
             }
 
-            /* HALAMAN MASTER MAPEL (HP): Persempit padding vertikal tabel & Sticky Kolom Mata Pelajaran saja */
-            .mapel-data-table {
-                border-collapse: separate;
-                border-spacing: 0;
-            }
+            /* HALAMAN MASTER MAPEL (HP): Persempit padding vertikal tabel tanpa kuncian/sticky pada kolom Nama Mapel */
             .mapel-data-table th,
             .mapel-data-table td {
                 padding: 4px 6px !important;
@@ -1036,42 +1061,6 @@ input[type="number"] {
                 height: 24px !important;
                 padding: 0 6px !important;
                 font-size: 0.72rem !important;
-            }
-            .mapel-data-table th:nth-child(4),
-            .mapel-data-table td:nth-child(4) {
-                position: sticky;
-                left: 0;
-                z-index: 4;
-                min-width: 135px;
-                max-width: 195px;
-                white-space: normal;
-                word-break: break-word;
-                box-shadow: 3px 0 6px rgba(0, 0, 0, 0.2);
-            }
-            .mapel-data-table th:nth-child(4) {
-                z-index: 6;
-                background-color: #1e293b;
-            }
-            [data-theme="light"] .mapel-data-table th:nth-child(4) {
-                background-color: #f1f5f9;
-            }
-            .mapel-data-table tbody tr td:nth-child(4) {
-                background-color: #1e293b;
-            }
-            .mapel-data-table tbody tr:nth-child(even) td:nth-child(4) {
-                background-color: #172033;
-            }
-            .mapel-data-table tbody tr.selected-row td:nth-child(4) {
-                background-color: var(--row-selected);
-            }
-            [data-theme="light"] .mapel-data-table tbody tr td:nth-child(4) {
-                background-color: #ffffff;
-            }
-            [data-theme="light"] .mapel-data-table tbody tr:nth-child(even) td:nth-child(4) {
-                background-color: #f8fafc;
-            }
-            [data-theme="light"] .mapel-data-table tbody tr.selected-row td:nth-child(4) {
-                background-color: var(--row-selected);
             }
 
             /* HALAMAN DATA GURU (HP): Form Tambah Guru 1 baris (Nama Guru, Kode Guru, Pilih Mapel) */
