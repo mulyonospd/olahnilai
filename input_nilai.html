@@ -32,15 +32,21 @@
             --bg-body: linear-gradient(135deg, #070b14 0%, #111827 50%, #0f172a 100%);
             --header-bg: linear-gradient(135deg, #020617 0%, #1e1b4b 55%, #0f172a 100%);
             --card-bg: rgba(30, 41, 59, 0.94);
-            --card-header-bg: rgba(15, 23, 42, 0.85);
+            --card-header-bg: #0f172a;
             --surface-soft: rgba(15, 23, 42, 0.6);
             --row-hover: rgba(59, 130, 246, 0.10);
+
+            /* Warna SOLID untuk kolom No & Nama Siswa agar tidak tembus saat scroll */
             --table-sticky-bg: #162032;
+            --table-sticky-hover-bg: #1c2c47;
             --tfoot-bg: #0f172a;
 
             --rank-1-bg: rgba(250, 204, 21, 0.14);
             --rank-2-bg: rgba(203, 213, 225, 0.12);
             --rank-3-bg: rgba(217, 119, 6, 0.14);
+            --rank-1-solid-bg: #2c2817;
+            --rank-2-solid-bg: #232d3d;
+            --rank-3-solid-bg: #2f2317;
 
             --border-color: #334155;
             --text-main: #f8fafc;
@@ -71,12 +77,18 @@
             --card-header-bg: #f8fafc;
             --surface-soft: #f1f5f9;
             --row-hover: rgba(37, 99, 235, 0.06);
+
+            /* Warna SOLID untuk kolom No & Nama Siswa pada Light Mode */
             --table-sticky-bg: #ffffff;
+            --table-sticky-hover-bg: #eff6ff;
             --tfoot-bg: #eef2ff;
 
             --rank-1-bg: rgba(254, 240, 138, 0.45);
             --rank-2-bg: rgba(226, 232, 240, 0.55);
             --rank-3-bg: rgba(254, 215, 170, 0.45);
+            --rank-1-solid-bg: #fef9c3;
+            --rank-2-solid-bg: #e2e8f0;
+            --rank-3-solid-bg: #ffedd5;
 
             --border-color: #cbd5e1;
             --text-main: #0f172a;
@@ -87,7 +99,7 @@
         }
 
         /* =====================================================================
-           2. RESET & LAYOUT UTAMA
+           2. RESET & LAYOUT UTAMA (PADDING VERTIKAL DIPERKECIL)
            ===================================================================== */
         * {
             box-sizing: border-box;
@@ -106,8 +118,8 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
-            padding: 12px 16px 14px 16px;
-            gap: 10px;
+            padding: 6px 14px 8px 14px;
+            gap: 6px;
         }
 
         ::-webkit-scrollbar {
@@ -122,6 +134,11 @@
             border-radius: 999px;
         }
 
+        /* Helper tampilan label desktop vs mobile */
+        .btn-label-mobile {
+            display: none;
+        }
+
         /* =====================================================================
            3. HEADER APLIKASI
            ===================================================================== */
@@ -130,10 +147,10 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 8px 12px;
             background: var(--header-bg);
-            padding: 13px 20px;
-            border-radius: 14px;
+            padding: 8px 16px;
+            border-radius: 12px;
             color: #ffffff;
             box-shadow: var(--shadow-card);
         }
@@ -141,39 +158,59 @@
         .header-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
         .brand-title h1 {
-            font-size: 1.32rem;
+            font-size: 1.24rem;
             font-weight: 800;
-            line-height: 1.2;
+            line-height: 1.18;
             color: #ffffff;
         }
 
         .brand-title .school-sub {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: #cbd5e1;
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
+        }
+
+        /* Tombol Ganti Tema Khusus Mobile di Header Kanan Atas (Sembunyi di Desktop) */
+        .btn-theme-header-mobile {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            font-size: 1.05rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .btn-theme-header-mobile:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.24);
         }
 
         .academic-badge {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 7px 12px;
+            padding: 5px 11px;
             border-radius: 9px;
-            font-size: 0.83rem;
+            font-size: 0.81rem;
             font-weight: 600;
             color: #f8fafc;
         }
@@ -189,11 +226,11 @@
             background: var(--primary);
             color: #ffffff;
             border: none;
-            padding: 8px 14px;
+            padding: 6px 13px;
             border-radius: 9px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             transition: background 0.18s, transform 0.12s, opacity 0.18s;
             white-space: nowrap;
         }
@@ -255,33 +292,33 @@
             color: #ffffff;
         }
 
-        /* Tombol Finalisasi Nilai: 150% lebih besar, kontras tinggi & mudah terbaca */
+        /* Tombol Finalisasi Nilai (Desktop): lebih besar, kontras tinggi & mudah terbaca */
         .btn-finalize {
             background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             color: #ffffff;
             border: 1px solid rgba(251, 191, 36, 0.75);
-            padding: 12px 22px;
-            font-size: 1.08rem;
+            padding: 8px 20px;
+            font-size: 1.02rem;
             font-weight: 800;
-            letter-spacing: 0.25px;
-            border-radius: 11px;
-            min-height: 48px;
-            box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+            letter-spacing: 0.2px;
+            border-radius: 10px;
+            min-height: 40px;
+            box-shadow: 0 5px 14px rgba(217, 119, 6, 0.32);
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
         }
         .btn-finalize:hover:not(:disabled) {
             background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-            box-shadow: 0 8px 22px rgba(217, 119, 6, 0.48);
+            box-shadow: 0 7px 18px rgba(217, 119, 6, 0.45);
             transform: translateY(-1px);
         }
         .btn-finalize.is-finalized {
             background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
             border-color: rgba(248, 113, 113, 0.8);
-            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.38);
+            box-shadow: 0 5px 14px rgba(220, 38, 38, 0.35);
         }
         .btn-finalize.is-finalized:hover:not(:disabled) {
             background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.5);
+            box-shadow: 0 7px 18px rgba(220, 38, 38, 0.48);
         }
 
         .finalized-status-badge {
@@ -291,9 +328,9 @@
             background: rgba(16, 185, 129, 0.2);
             border: 1px solid rgba(16, 185, 129, 0.55);
             color: #a7f3d0;
-            padding: 6px 12px;
+            padding: 5px 10px;
             border-radius: 9px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
         }
         .finalized-status-badge.active {
@@ -304,7 +341,7 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 3px 8px;
+            padding: 2px 8px;
             border-radius: 999px;
             font-size: 0.74rem;
             font-weight: 700;
@@ -316,17 +353,17 @@
         .badge-neutral { background: rgba(148, 163, 184, 0.2); color: var(--text-muted); }
 
         /* =====================================================================
-           5. PANEL ATAS 1 BARIS (DROPDOWN KELAS, DETAIL EDITABLE & AKSI)
+           5. PANEL INFORMASI KELAS (RINGKAS, RAPI & PROPORSIONAL)
            ===================================================================== */
         .control-panel {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px 16px;
+            border-radius: 12px;
+            padding: 7px 12px;
             box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 6px;
         }
 
         .top-bar-row {
@@ -334,39 +371,40 @@
             align-items: stretch;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .class-selector-box {
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 4px;
-            min-width: 220px;
-            flex: 1 1 230px;
-            max-width: 310px;
+            gap: 3px;
+            min-width: 215px;
+            flex: 1 1 225px;
+            max-width: 300px;
         }
 
         /* Judul setiap elemen dibuat rata tengah */
         .mini-label {
-            font-size: 0.71rem;
+            font-size: 0.69rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.35px;
+            letter-spacing: 0.3px;
             color: var(--text-muted);
             text-align: center;
             width: 100%;
             display: block;
+            line-height: 1.15;
         }
 
         .form-select {
             width: 100%;
-            padding: 8px 10px;
-            border-radius: 9px;
+            padding: 5px 8px;
+            border-radius: 8px;
             border: 1px solid var(--border-color);
             background: var(--input-bg);
             color: var(--text-main);
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 600;
             outline: none;
         }
@@ -380,7 +418,7 @@
             display: flex;
             align-items: stretch;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
             flex: 3 1 520px;
         }
 
@@ -390,16 +428,16 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            gap: 4px;
+            gap: 3px;
             background: var(--surface-soft);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 6px 12px;
-            min-height: 54px;
+            border-radius: 9px;
+            padding: 4px 10px;
+            min-height: 44px;
         }
 
         .meta-value {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 800;
             color: var(--text-main);
             white-space: nowrap;
@@ -422,19 +460,19 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            font-size: 0.75rem;
+            font-size: 0.73rem;
             font-weight: 700;
             color: var(--text-muted);
         }
 
         .mini-num-input {
-            width: 54px;
-            padding: 4px 6px;
+            width: 50px;
+            padding: 3px 5px;
             border-radius: 6px;
             border: 1px solid var(--border-color);
             background: var(--input-bg);
             color: var(--text-main);
-            font-size: 0.83rem;
+            font-size: 0.81rem;
             font-weight: 700;
             text-align: center;
             outline: none;
@@ -453,7 +491,7 @@
             background: var(--surface-soft);
         }
 
-        /* Kelompok Tombol Aksi Kanan (Simpan Nilai + Waktu, Template, Import/Refisi) */
+        /* Kelompok Tombol Aksi Kanan (Simpan Nilai + Waktu, Template, Upload) */
         .action-strip {
             display: flex;
             align-items: flex-start;
@@ -466,62 +504,29 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
+            gap: 2px;
         }
 
         .last-saved-text {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: var(--text-muted);
             text-align: center;
-            line-height: 1.2;
-            max-width: 155px;
+            line-height: 1.15;
+            max-width: 150px;
         }
 
-        /* Legend Warna & Info Skala */
-        .legend-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding-top: 8px;
-            border-top: 1px dashed var(--border-color);
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
+        /* Keterangan Warna disembunyikan sesuai permintaan */
         .legend-items {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
+            display: none !important;
         }
-
-        .legend-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 600;
-        }
-
-        .dot-swatch {
-            width: 12px;
-            height: 12px;
-            border-radius: 3px;
-            display: inline-block;
-            border: 1px solid transparent;
-        }
-        .swatch-empty { background: var(--warning-soft); border-color: var(--warning-border); }
-        .swatch-below { background: var(--danger-soft); border-color: var(--danger-border); }
-        .swatch-top1  { background: var(--rank-1-bg); border-color: #eab308; }
 
         /* =====================================================================
-           6. CARD TABEL INPUT NILAI (RESPONSIF & STICKY HEADER/KOLOM)
+           6. CARD TABEL INPUT NILAI (HANYA KOLOM NAMA SISWA TERKUNCI & SOLID)
            ===================================================================== */
         .table-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
+            border-radius: 12px;
             box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
@@ -532,15 +537,15 @@
         .table-scroll {
             width: 100%;
             overflow: auto;
-            max-height: calc(100vh - 260px);
-            min-height: 300px;
+            max-height: calc(100vh - 196px);
+            min-height: 280px;
         }
 
         table.grade-table {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
         }
 
         table.grade-table thead th {
@@ -548,7 +553,8 @@
             color: var(--text-main);
             font-weight: 700;
             text-align: center;
-            padding: 8px 7px;
+            padding: 4px 6px;
+            height: 28px;
             border-right: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
             white-space: nowrap;
@@ -558,45 +564,47 @@
         }
 
         table.grade-table thead tr.sub-header th {
-            top: 34px;
+            top: 28px;
+            height: 25px;
             z-index: 3;
-            font-size: 0.78rem;
-            padding: 6px 6px;
+            font-size: 0.77rem;
+            padding: 3px 5px;
         }
 
-        table.grade-table th.sticky-col-no,
-        table.grade-table td.sticky-col-no {
-            position: sticky;
-            left: 0;
-            z-index: 3;
-            min-width: 42px;
-            width: 42px;
+        /* Kolom No: TIDAK ikut terkunci horizontal, background SOLID selaras tema */
+        table.grade-table th.col-no,
+        table.grade-table td.col-no {
+            min-width: 36px;
+            width: 36px;
             text-align: center;
         }
 
+        table.grade-table thead th.col-no {
+            background: var(--card-header-bg);
+            z-index: 4;
+        }
+
+        /* Kolom Nama Siswa: SATU-SATUNYA kolom yang terkunci horizontal di kiri */
         table.grade-table th.sticky-col-name,
         table.grade-table td.sticky-col-name {
             position: sticky;
-            left: 42px;
+            left: 0;
             z-index: 3;
-            min-width: 185px;
-            max-width: 240px;
+            min-width: 130px;
+            max-width: 170px;
+            width: 155px;
             text-align: left;
-            box-shadow: 2px 0 6px rgba(0, 0, 0, 0.14);
+            box-shadow: 2px 0 6px rgba(0, 0, 0, 0.16);
         }
 
         table.grade-table thead th.sticky-col-name {
             text-align: center;
-        }
-
-        table.grade-table thead th.sticky-col-no,
-        table.grade-table thead th.sticky-col-name {
             z-index: 6;
             background: var(--card-header-bg);
         }
 
         table.grade-table tbody td {
-            padding: 5px 6px;
+            padding: 3px 5px;
             border-right: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
             vertical-align: middle;
@@ -604,7 +612,8 @@
             background: transparent;
         }
 
-        table.grade-table tbody td.sticky-col-no,
+        /* Background SOLID untuk kolom No dan kolom Nama Siswa di setiap state baris */
+        table.grade-table tbody td.col-no,
         table.grade-table tbody td.sticky-col-name {
             background: var(--table-sticky-bg);
         }
@@ -612,37 +621,57 @@
         table.grade-table tbody tr:hover td {
             background: var(--row-hover);
         }
+        table.grade-table tbody tr:hover td.col-no,
+        table.grade-table tbody tr:hover td.sticky-col-name {
+            background: var(--table-sticky-hover-bg);
+        }
 
-        /* Highlight Baris Peringkat 1, 2, 3 */
+        /* Highlight Baris Peringkat 1, 2, 3 (Solid khusus di kolom No & Nama Siswa) */
         table.grade-table tbody tr.rank-row-1 td {
             background: var(--rank-1-bg);
         }
+        table.grade-table tbody tr.rank-row-1 td.col-no,
+        table.grade-table tbody tr.rank-row-1 td.sticky-col-name {
+            background: var(--rank-1-solid-bg);
+        }
+
         table.grade-table tbody tr.rank-row-2 td {
             background: var(--rank-2-bg);
         }
+        table.grade-table tbody tr.rank-row-2 td.col-no,
+        table.grade-table tbody tr.rank-row-2 td.sticky-col-name {
+            background: var(--rank-2-solid-bg);
+        }
+
         table.grade-table tbody tr.rank-row-3 td {
             background: var(--rank-3-bg);
         }
+        table.grade-table tbody tr.rank-row-3 td.col-no,
+        table.grade-table tbody tr.rank-row-3 td.sticky-col-name {
+            background: var(--rank-3-solid-bg);
+        }
 
+        /* Nama siswa ramping & boleh wrap teks untuk nama panjang */
         .student-name-cell {
             font-weight: 600;
             color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding-left: 8px !important;
-            padding-right: 10px !important;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.25;
+            padding-left: 7px !important;
+            padding-right: 7px !important;
         }
 
         /* Input Sel Nilai Editable */
         .cell-input {
-            width: 64px;
-            padding: 6px 5px;
-            border-radius: 7px;
+            width: 60px;
+            padding: 4px 4px;
+            border-radius: 6px;
             border: 1px solid var(--border-color);
             background: var(--input-bg);
             color: var(--text-main);
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 700;
             text-align: center;
             outline: none;
@@ -667,7 +696,7 @@
         }
 
         .cell-input.cell-tambahan {
-            width: 66px;
+            width: 62px;
         }
         .cell-input:disabled {
             opacity: 0.74;
@@ -680,11 +709,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 58px;
-            padding: 5px 8px;
-            border-radius: 7px;
+            min-width: 54px;
+            padding: 3px 6px;
+            border-radius: 6px;
             font-weight: 800;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             background: var(--surface-soft);
             border: 1px solid var(--border-color);
             color: var(--text-main);
@@ -713,10 +742,10 @@
             align-items: center;
             justify-content: center;
             gap: 3px;
-            min-width: 44px;
-            padding: 4px 8px;
+            min-width: 40px;
+            padding: 2px 7px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
         }
         .rank-1 { background: rgba(250, 204, 21, 0.28); color: #eab308; border: 1px solid rgba(234, 179, 8, 0.55); }
@@ -724,71 +753,56 @@
         .rank-3 { background: rgba(217, 119, 6, 0.24); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.5); }
         .rank-other { color: var(--text-muted); font-weight: 700; }
 
-        /* Gaya Kolom Deskripsi Raport Otomatis (Light & Dark Mode, Responsif) */
-        .desc-placeholder {
-            min-width: 170px;
-            color: var(--text-muted);
-            font-size: 0.76rem;
-            font-style: italic;
-        }
-
+        /* Gaya Kolom Deskripsi Raport Otomatis (Maksimal 3 Baris + Ellipsis "...") */
         .desc-cell {
-            min-width: 240px;
-            max-width: 340px;
+            min-width: 230px;
+            max-width: 320px;
             text-align: left !important;
             vertical-align: middle;
-            padding: 6px 10px !important;
+            padding: 3px 8px !important;
             white-space: normal !important;
             word-break: break-word;
-            line-height: 1.45;
+            line-height: 1.35;
         }
 
         .desc-text {
             color: var(--text-main);
-            font-size: 0.77rem;
+            font-size: 0.75rem;
             font-weight: 500;
-            line-height: 1.45;
+            line-height: 1.35;
             display: -webkit-box;
-            -webkit-line-clamp: 4;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .desc-empty {
             color: var(--text-muted);
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-style: italic;
             opacity: 0.85;
         }
 
-        @media (max-width: 768px) {
-            .desc-cell {
-                min-width: 200px;
-                max-width: 260px;
-                padding: 5px 8px !important;
-            }
-            .desc-text {
-                font-size: 0.73rem;
-            }
-        }
-
-        /* Baris Footer: Jumlah Nilai & Rata-rata */
+        /* Baris Footer Tabel: Jumlah Nilai & Rata-rata */
         table.grade-table tfoot td {
             background: var(--tfoot-bg);
             color: var(--text-main);
             font-weight: 800;
-            padding: 8px 6px;
+            padding: 4px 5px;
+            height: 28px;
             border-top: 2px solid var(--border-color);
             border-right: 1px solid var(--border-color);
             text-align: center;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             position: sticky;
             bottom: 0;
             z-index: 3;
         }
 
         table.grade-table tfoot tr.summary-sum-row td {
-            bottom: 35px;
+            bottom: 28px;
         }
 
         table.grade-table tfoot tr.summary-avg-row td {
@@ -797,7 +811,11 @@
             color: var(--primary);
         }
 
-        table.grade-table tfoot td.sticky-col-no,
+        table.grade-table tfoot td.col-no {
+            background: var(--tfoot-bg);
+            z-index: 3;
+        }
+
         table.grade-table tfoot td.sticky-col-name {
             z-index: 5;
             background: var(--tfoot-bg);
@@ -805,10 +823,10 @@
 
         .empty-state {
             text-align: center;
-            padding: 36px 20px;
+            padding: 24px 16px;
             color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.6;
+            font-size: 0.88rem;
+            line-height: 1.5;
         }
 
         /* =====================================================================
@@ -823,7 +841,7 @@
             justify-content: center;
             align-items: center;
             z-index: 1050;
-            padding: 16px;
+            padding: 14px;
         }
         .modal-overlay.active {
             display: flex;
@@ -832,7 +850,7 @@
         .modal-box {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
+            border-radius: 14px;
             width: 100%;
             max-width: 580px;
             max-height: 86vh;
@@ -849,7 +867,7 @@
         }
 
         .modal-header {
-            padding: 14px 18px;
+            padding: 11px 16px;
             background: var(--card-header-bg);
             border-bottom: 1px solid var(--border-color);
             display: flex;
@@ -858,7 +876,7 @@
         }
 
         .modal-header h3 {
-            font-size: 1.02rem;
+            font-size: 0.98rem;
             font-weight: 800;
         }
 
@@ -874,15 +892,15 @@
         }
 
         .modal-body {
-            padding: 16px 18px;
+            padding: 12px 16px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .modal-footer {
-            padding: 12px 18px;
+            padding: 10px 16px;
             background: var(--card-header-bg);
             border-top: 1px solid var(--border-color);
             display: flex;
@@ -894,79 +912,78 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 6px;
         }
 
         .error-list li {
             background: var(--danger-soft);
             border: 1px solid var(--danger-border);
             color: var(--text-main);
-            border-radius: 9px;
-            padding: 8px 11px;
-            font-size: 0.83rem;
-            line-height: 1.45;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.82rem;
+            line-height: 1.4;
         }
 
         .toast {
             position: fixed;
-            bottom: 78px;
-            right: 20px;
+            bottom: 72px;
+            right: 16px;
             z-index: 1200;
             background: var(--card-bg);
             color: var(--text-main);
             border: 1px solid var(--primary);
             border-left: 5px solid var(--primary);
-            padding: 12px 18px;
+            padding: 10px 15px;
             border-radius: 10px;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 600;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
             display: none;
-            max-width: 420px;
+            max-width: min(400px, calc(100vw - 32px));
         }
         .toast.show { display: block; animation: popIn 0.18s ease-out; }
         .toast.error { border-color: var(--danger); border-left-color: var(--danger); }
         .toast.success { border-color: var(--success); border-left-color: var(--success); }
 
         /* =====================================================================
-           8. PANEL FOOTER 1 BARIS (GANTI TEMA, KETERANGAN 2 BARIS & AKSI KANAN)
+           8. PANEL FOOTER (GANTI TEMA, INFO SKALA RATA TENGAH & TOMBOL AKSI)
            ===================================================================== */
         .footer-panel {
             position: sticky;
-            bottom: 8px;
+            bottom: 6px;
             z-index: 90;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 13px;
-            padding: 8px 14px;
+            border-radius: 12px;
+            padding: 6px 12px;
             box-shadow: var(--shadow-card);
             backdrop-filter: blur(10px);
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px 14px;
+            gap: 6px 12px;
         }
 
         .footer-left {
             display: flex;
             align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            flex: 1 1 auto;
-            min-width: 260px;
+            gap: 10px;
+            flex: 1 1 260px;
+            min-width: 220px;
         }
 
         .btn-theme-footer {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             background: var(--surface-soft);
             color: var(--text-main);
             border: 1px solid var(--border-color);
-            padding: 7px 13px;
+            padding: 6px 12px;
             border-radius: 999px;
-            font-size: 0.81rem;
+            font-size: 0.79rem;
             font-weight: 700;
             cursor: pointer;
             flex-shrink: 0;
@@ -981,27 +998,28 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 3px;
+            align-items: center;
+            flex: 1 1 auto;
+            gap: 2px;
             font-size: 0.75rem;
             color: var(--text-muted);
             line-height: 1.25;
-        }
-
-        .footer-legend-stack .legend-items {
-            gap: 12px;
+            text-align: center;
         }
 
         .footer-format-line {
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 600;
             color: var(--text-muted);
+            text-align: center;
+            width: 100%;
         }
 
         .footer-actions {
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 8px;
+            gap: 7px;
             flex-wrap: wrap;
             flex-shrink: 0;
         }
@@ -1011,7 +1029,7 @@
         }
 
         .footer-actions .last-saved-text {
-            font-size: 0.67rem;
+            font-size: 0.65rem;
             max-width: 145px;
         }
 
@@ -1025,11 +1043,11 @@
         .modal-callout {
             display: flex;
             align-items: flex-start;
-            gap: 11px;
-            padding: 12px 13px;
-            border-radius: 11px;
-            font-size: 0.86rem;
-            line-height: 1.5;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            line-height: 1.45;
             border: 1px solid var(--border-color);
             background: var(--surface-soft);
             color: var(--text-main);
@@ -1043,7 +1061,7 @@
             border-color: var(--danger-border);
         }
         .modal-callout-icon {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             line-height: 1;
             flex-shrink: 0;
             margin-top: 1px;
@@ -1053,12 +1071,12 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 11px;
+            padding: 5px 10px;
             border-radius: 8px;
             background: var(--primary-soft);
             border: 1px solid rgba(59, 130, 246, 0.35);
             color: var(--primary);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 700;
             align-self: flex-start;
         }
@@ -1066,22 +1084,22 @@
         .access-code-field {
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            margin-top: 4px;
+            gap: 5px;
+            margin-top: 2px;
         }
         .access-code-field label {
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             font-weight: 700;
             color: var(--text-main);
         }
         .access-code-input {
             width: 100%;
-            padding: 10px 14px;
-            border-radius: 10px;
+            padding: 8px 12px;
+            border-radius: 9px;
             border: 1.5px solid var(--border-color);
             background: var(--input-bg);
             color: var(--text-main);
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 800;
             letter-spacing: 3px;
             text-transform: uppercase;
@@ -1095,7 +1113,7 @@
         }
         .access-code-error {
             display: none;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             font-weight: 600;
             color: var(--danger);
         }
@@ -1104,12 +1122,25 @@
         }
 
         /* =====================================================================
-           9. RESPONSIF LAYAR TABLET & HP
+           9. RESPONSIF LAYAR TABLET & HP (MOBILE VIEW KHUSUS <= 768px)
            ===================================================================== */
-        @media (max-width: 900px) {
-            .app-shell {
-                padding: 10px 10px 14px 10px;
+        @keyframes mobileSubtitleGlow {
+            0% {
+                color: #e0f2fe;
+                text-shadow:
+                    0 0 6px rgba(56, 189, 248, 0.85),
+                    0 0 12px rgba(59, 130, 246, 0.65);
             }
+            100% {
+                color: #ffffff;
+                text-shadow:
+                    0 0 8px rgba(125, 211, 252, 1),
+                    0 0 16px rgba(56, 189, 248, 0.9),
+                    0 0 24px rgba(59, 130, 246, 0.7);
+            }
+        }
+
+        @media (max-width: 900px) and (min-width: 769px) {
             .class-selector-box {
                 max-width: none;
                 flex: 1 1 100%;
@@ -1117,43 +1148,347 @@
             .meta-strip {
                 flex: 1 1 100%;
             }
-            .footer-panel {
-                position: static;
-                padding: 10px 12px;
-            }
             .footer-actions {
                 width: 100%;
-                justify-content: flex-start;
-            }
-            .btn-finalize {
-                width: 100%;
-            }
-            .table-scroll {
-                max-height: 68vh;
-            }
-            table.grade-table th.sticky-col-name,
-            table.grade-table td.sticky-col-name {
-                min-width: 145px;
-                max-width: 165px;
+                justify-content: flex-end;
             }
         }
 
-        @media (max-width: 540px) {
+        @media (max-width: 768px) {
+            /* Tukar teks tombol desktop -> mobile */
+            .btn-label-desktop {
+                display: none !important;
+            }
+            .btn-label-mobile {
+                display: inline !important;
+            }
+
+            .app-shell {
+                padding: 58px 6px 68px 6px;
+                gap: 6px;
+                min-height: 100dvh;
+            }
+
+            /* A. HEADER TERKUNCI DI ATAS LAYAR (1 BARIS RAPI: BACK - JUDUL - TEMA) */
             .page-header {
-                padding: 12px 14px;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 120;
+                border-radius: 0 0 12px 12px;
+                padding: 6px 10px;
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: nowrap;
+            }
+
+            .header-left,
+            .header-right {
+                display: contents;
+            }
+
+            /* Tombol Back hijau seperti tombol simpan */
+            .btn-header-back {
+                grid-column: 1;
+                background: var(--success);
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                color: #ffffff;
+                height: 34px;
+                padding: 0 11px;
+                font-size: 0.78rem;
+                font-weight: 700;
+                border-radius: 8px;
+            }
+            .btn-header-back:hover:not(:disabled) {
+                background: var(--success-hover);
+            }
+
+            /* Judul di tengah + deskripsi menyala */
+            .brand-title {
+                grid-column: 2;
+                text-align: center;
+                min-width: 0;
+                overflow: hidden;
             }
             .brand-title h1 {
-                font-size: 1.12rem;
+                font-size: 0.96rem;
+                line-height: 1.15;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
-            .meta-pill {
-                flex: 1 1 calc(50% - 8px);
+            .brand-title .school-sub {
+                font-size: 0.7rem;
+                font-weight: 700;
+                margin-top: 2px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                color: #e0f2fe;
+                animation: mobileSubtitleGlow 2.4s ease-in-out infinite alternate;
             }
-            .mini-num-input {
-                width: 48px;
+
+            /* Sembunyikan Tahun Pelajaran, Semester & badge di header mobile */
+            .academic-badge,
+            .finalized-status-badge {
+                display: none !important;
             }
+
+            /* Tombol Ganti Tema icon-only di kanan atas header */
+            .btn-theme-header-mobile {
+                display: inline-flex !important;
+                grid-column: 3;
+            }
+
+            /* B. PANEL INFORMASI KELAS 2 BARIS RAPI & PROPORSIONAL */
+            .control-panel {
+                padding: 6px 8px;
+                border-radius: 10px;
+                gap: 5px;
+            }
+
+            .top-bar-row {
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 6px;
+                align-items: stretch;
+            }
+
+            .meta-strip {
+                display: contents;
+            }
+
+            /* Sembunyikan pill info Tingkat/Rombel/Mapel yg redundan di mobile */
+            .meta-pill-info {
+                display: none !important;
+            }
+
+            /* Baris 1: Dropdown Pilih Kelas (9/12) & Kotak KKM (3/12) */
+            .class-selector-box {
+                grid-column: 1 / 10;
+                min-width: 0;
+                max-width: none;
+                background: var(--surface-soft);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 4px 6px;
+                gap: 2px;
+                justify-content: center;
+            }
+
+            .meta-pill-kkm {
+                grid-column: 10 / 13;
+                padding: 4px 5px;
+                min-height: 0;
+                border-radius: 8px;
+                gap: 2px;
+            }
+
+            /* Baris 2: Bobot (7/12 = 3 kotak) & Katrol (5/12 = 2 kotak) sebaris proporsional */
+            .meta-pill-bobot {
+                grid-column: 1 / 8;
+                padding: 4px 5px;
+                min-height: 0;
+                border-radius: 8px;
+                gap: 2px;
+            }
+
+            .meta-pill-katrol {
+                grid-column: 8 / 13;
+                padding: 4px 5px;
+                min-height: 0;
+                border-radius: 8px;
+                gap: 2px;
+            }
+
+            .mini-label {
+                font-size: 0.62rem;
+                letter-spacing: 0.2px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .form-select {
+                padding: 4px 6px;
+                font-size: 0.77rem;
+                height: 28px;
+                border-radius: 6px;
+            }
+
+            .meta-pill-kkm .inline-num-group {
+                width: 100%;
+            }
+            .meta-pill-kkm .mini-num-input {
+                width: 100%;
+                max-width: 58px;
+                height: 28px;
+                padding: 2px 3px;
+                font-size: 0.79rem;
+            }
+
+            .meta-pill-bobot .inline-num-group,
+            .meta-pill-katrol .inline-num-group {
+                width: 100%;
+                gap: 4px;
+            }
+
+            .meta-pill-bobot .inline-sub-field,
+            .meta-pill-katrol .inline-sub-field {
+                flex: 1 1 0;
+                min-width: 0;
+                flex-direction: column;
+                gap: 1px;
+                font-size: 0.6rem;
+                line-height: 1.1;
+            }
+
+            .meta-pill-bobot .mini-num-input,
+            .meta-pill-katrol .mini-num-input {
+                width: 100%;
+                min-width: 0;
+                height: 26px;
+                padding: 2px 2px;
+                font-size: 0.77rem;
+            }
+
+            /* C. TABEL INPUT NILAI DI LAYAR HP */
+            .table-card {
+                border-radius: 10px;
+            }
+
+            .table-scroll {
+                max-height: calc(100dvh - 234px);
+                min-height: 230px;
+            }
+
+            table.grade-table {
+                font-size: 0.77rem;
+            }
+
+            table.grade-table th.col-no,
+            table.grade-table td.col-no {
+                min-width: 30px;
+                width: 30px;
+                padding-left: 3px;
+                padding-right: 3px;
+            }
+
+            table.grade-table th.sticky-col-name,
+            table.grade-table td.sticky-col-name {
+                min-width: 102px;
+                max-width: 126px;
+                width: 114px;
+            }
+
+            .student-name-cell {
+                font-size: 0.75rem;
+                padding-left: 6px !important;
+                padding-right: 5px !important;
+            }
+
             .cell-input {
-                width: 56px;
-                font-size: 0.8rem;
+                width: 50px;
+                padding: 4px 2px;
+                font-size: 0.78rem;
+            }
+            .cell-input.cell-tambahan {
+                width: 52px;
+            }
+
+            .calc-pill {
+                min-width: 46px;
+                padding: 3px 4px;
+                font-size: 0.76rem;
+            }
+
+            .desc-cell {
+                min-width: 195px;
+                max-width: 245px;
+                padding: 3px 7px !important;
+            }
+            .desc-text {
+                font-size: 0.72rem;
+            }
+
+            /* D. FOOTER TERKUNCI DI BAWAH LAYAR (4 TOMBOL SEBARIS SAMA RATA) */
+            .footer-panel {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 120;
+                border-radius: 12px 12px 0 0;
+                padding: 4px 8px 6px 8px;
+                gap: 4px;
+                flex-direction: column;
+                align-items: stretch;
+                border-bottom: none;
+            }
+
+            .footer-left {
+                width: 100%;
+                min-width: 0;
+                flex: none;
+                justify-content: center;
+                gap: 0;
+            }
+
+            /* Sembunyikan tombol tema footer (sudah dipindah ke header kanan atas) */
+            .btn-theme-footer {
+                display: none !important;
+            }
+
+            .footer-format-line {
+                font-size: 0.67rem;
+                line-height: 1.2;
+                text-align: center;
+            }
+
+            /* Sembunyikan keterangan tanggal & waktu simpan di mobile */
+            .last-saved-text {
+                display: none !important;
+            }
+
+            .footer-actions {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 6px;
+                align-items: stretch;
+            }
+
+            .footer-actions .save-btn-wrap {
+                display: flex;
+                width: 100%;
+                gap: 0;
+            }
+
+            /* Samakan tinggi, lebar & proporsi keempat tombol di footer mobile */
+            .footer-actions button,
+            .footer-actions .btn-finalize {
+                width: 100%;
+                min-width: 0;
+                height: 34px;
+                min-height: 34px;
+                padding: 0 4px;
+                font-size: 0.77rem;
+                font-weight: 700;
+                letter-spacing: 0;
+                border-radius: 8px;
+                box-shadow: none;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .toast {
+                bottom: 70px;
+                left: 10px;
+                right: 10px;
+                max-width: none;
             }
         }
     </style>
@@ -1165,11 +1500,12 @@
      ========================================================================= -->
 <div class="app-shell">
 
-    <!-- A. HEADER HALAMAN -->
-    <header class="page-header">
+    <!-- A. HEADER HALAMAN (DESKTOP: NORMAL | MOBILE: TERKUNCI 1 BARIS BACK - JUDUL - TEMA) -->
+    <header class="page-header" id="pageHeader">
         <div class="header-left">
             <button type="button" class="btn-header-back" onclick="handleBackToDashboard()">
-                ← Dashboard Guru
+                <span class="btn-label-desktop">← Dashboard Guru</span>
+                <span class="btn-label-mobile">Back</span>
             </button>
             <div class="brand-title">
                 <h1>Input Nilai Siswa</h1>
@@ -1183,10 +1519,14 @@
             <div class="academic-badge" id="academicPeriodDisplay">
                 📅 Memuat Tahun Ajaran & Semester...
             </div>
+            <!-- Tombol Ganti Tema Icon-Only Khusus Mobile di Kanan Atas Header -->
+            <button type="button" class="btn-theme-header-mobile" id="themeToggleBtnMobile" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
+                <span id="themeIconMobile">☀️</span>
+            </button>
         </div>
     </header>
 
-    <!-- B. PANEL ATAS 1 BARIS: PILIH KELAS, DETAIL EDITABLE & TOMBOL AKSI -->
+    <!-- B. PANEL INFORMASI KELAS: PILIH KELAS, KKM, BOBOT & KATROL -->
     <section class="control-panel">
         <div class="top-bar-row">
 
@@ -1198,24 +1538,24 @@
                 </select>
             </div>
 
-            <!-- Detail 1 Baris: Tingkat, Nama Kelas, Mapel, KKM, Bobot, Nilai Min & Max -->
+            <!-- Detail 1 Baris Desktop / 2 Baris Mobile: Tingkat, Kelas, Mapel, KKM, Bobot, Katrol -->
             <div class="meta-strip">
-                <div class="meta-pill">
+                <div class="meta-pill meta-pill-info">
                     <span class="mini-label">Tingkat</span>
                     <span class="meta-value" id="metaTingkat">-</span>
                 </div>
-                <div class="meta-pill">
+                <div class="meta-pill meta-pill-info">
                     <span class="mini-label">Nama Kelas</span>
                     <span class="meta-value highlight" id="metaRombel">-</span>
                 </div>
-                <div class="meta-pill">
+                <div class="meta-pill meta-pill-info">
                     <span class="mini-label">Mapel</span>
                     <span class="meta-value" id="metaMapel">-</span>
                 </div>
 
                 <!-- KKM Editable -->
-                <div class="meta-pill">
-                    <span class="mini-label">KKM (Edit)</span>
+                <div class="meta-pill meta-pill-kkm">
+                    <span class="mini-label">KKM</span>
                     <div class="inline-num-group">
                         <input type="text" inputmode="decimal" id="inputKkm" class="mini-num-input" value="75"
                                oninput="onConfigInputChange('kkm', this)" onblur="normalizeConfigInput('kkm', this)"
@@ -1224,7 +1564,7 @@
                 </div>
 
                 <!-- Bobot Editable (UH, PSTS, PSAS) -->
-                <div class="meta-pill">
+                <div class="meta-pill meta-pill-bobot">
                     <span class="mini-label">Bobot % (UH / PSTS / PSAS)</span>
                     <div class="inline-num-group">
                         <label class="inline-sub-field">UH
@@ -1243,7 +1583,7 @@
                 </div>
 
                 <!-- Nilai Min & Max Editable (Pengkatrolan) -->
-                <div class="meta-pill">
+                <div class="meta-pill meta-pill-katrol">
                     <span class="mini-label">Katrol (Min / Max)</span>
                     <div class="inline-num-group">
                         <label class="inline-sub-field">Min
@@ -1268,9 +1608,9 @@
         </div>
     </main>
 
-    <!-- D. PANEL FOOTER 1 BARIS: GANTI TEMA, KETERANGAN 2 BARIS & TOMBOL AKSI + FINALISASI -->
-    <footer class="footer-panel">
-        <!-- Kiri: Tombol Ganti Tema + Keterangan 2 Baris -->
+    <!-- D. PANEL FOOTER (DESKTOP: STICKY | MOBILE: TERKUNCI DI BAWAH LAYAR) -->
+    <footer class="footer-panel" id="footerPanel">
+        <!-- Kiri (Desktop): Tombol Ganti Tema + Info Skala Rata Tengah -->
         <div class="footer-left">
             <button type="button" class="btn-theme-footer" id="themeToggleBtn" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap">
                 <span id="themeIcon">☀️</span>
@@ -1278,39 +1618,43 @@
             </button>
 
             <div class="footer-legend-stack">
-                <!-- Baris 1: Keterangan Warna -->
+                <!-- Keterangan warna disembunyikan sesuai permintaan -->
                 <div class="legend-items">
                     <span class="legend-chip"><span class="dot-swatch swatch-empty"></span> Kosong / Belum Diisi</span>
                     <span class="legend-chip"><span class="dot-swatch swatch-below"></span> Di Bawah KKM</span>
                     <span class="legend-chip"><span class="dot-swatch swatch-top1"></span> Peringkat 1 – 3 Tertinggi</span>
                 </div>
-                <!-- Baris 2: Skala & Pembulatan -->
+                <!-- Info Skala & Pembulatan Rata Tengah -->
                 <div class="footer-format-line" id="globalFormatInfo">
                     Skala Nilai: 0–100 (Puluhan) • Pembulatan: Memuat...
                 </div>
             </div>
         </div>
 
-        <!-- Kanan: Simpan Nilai, Template, Upload Nilai & Finalisasi Nilai (150% Lebih Besar) -->
+        <!-- Kanan (Desktop) / 4 Kolom Sebaris (Mobile): Simpan, Template, Upload & Finalisasi -->
         <div class="footer-actions">
             <div class="save-btn-wrap">
                 <button type="button" class="btn-success" id="btnSimpanNilai" disabled onclick="saveCurrentRombelGrades()">
-                    💾 Simpan Nilai
+                    <span class="btn-label-desktop">💾 Simpan Nilai</span>
+                    <span class="btn-label-mobile">Simpan</span>
                 </button>
                 <span class="last-saved-text" id="lastSavedText">Belum ada simpan</span>
             </div>
 
             <button type="button" class="btn-template" id="btnDownloadTemplate" disabled onclick="downloadExcelTemplate()" title="Unduh template Excel format Nama Mapel - Nama Rombel.xlsx">
-                📄 Template
+                <span class="btn-label-desktop">📄 Template</span>
+                <span class="btn-label-mobile">Template</span>
             </button>
 
             <button type="button" class="btn-import" id="btnImportNilai" disabled onclick="triggerImportExcel()" title="Upload file template Excel nilai rombel ini">
-                📤 Upload Nilai
+                <span class="btn-label-desktop">📤 Upload Nilai</span>
+                <span class="btn-label-mobile">Upload</span>
             </button>
             <input type="file" id="excelFileInput" accept=".xlsx,.xls" style="display:none;" onchange="handleExcelFileSelected(event)">
 
             <button type="button" class="btn-finalize" id="btnFinalisasiNilai" disabled onclick="onFinalisasiButtonClick()" title="Finalisasi nilai untuk ditampilkan di halaman Legger Nilai">
-                🔒 Finalisasi Nilai
+                <span class="btn-label-desktop">🔒 Finalisasi Nilai</span>
+                <span class="btn-label-mobile">Finalisasi</span>
             </button>
         </div>
     </footer>
@@ -1451,6 +1795,8 @@
         guruRecord: null,
         myGuruIds: [],
         schoolId: null,
+        schoolName: 'Sekolah',
+        guruName: 'Guru',
         activeYear: null,
         activeSemester: null,
         allGurus: [],
@@ -1505,7 +1851,7 @@
     };
 
     // =========================================================================
-    // 2. MANAJEMEN TEMA (TERANG / GELAP)
+    // 2. MANAJEMEN TEMA (TERANG / GELAP) & ADAPTASI RESPONSIF MOBILE
     // =========================================================================
     function initTheme() {
         const saved = localStorage.getItem('nilaiProTheme') || localStorage.getItem('theme') || 'dark';
@@ -1517,13 +1863,94 @@
         document.documentElement.setAttribute('data-theme', valid);
         localStorage.setItem('nilaiProTheme', valid);
         localStorage.setItem('theme', valid);
-        document.getElementById('themeIcon').textContent = valid === 'dark' ? '☀️' : '🌙';
-        document.getElementById('themeText').textContent = valid === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+        const iconChar = valid === 'dark' ? '☀️' : '🌙';
+        const themeIconEl = document.getElementById('themeIcon');
+        const themeIconMobEl = document.getElementById('themeIconMobile');
+        const themeTextEl = document.getElementById('themeText');
+        if (themeIconEl) themeIconEl.textContent = iconChar;
+        if (themeIconMobEl) themeIconMobEl.textContent = iconChar;
+        if (themeTextEl) themeTextEl.textContent = valid === 'dark' ? 'Mode Terang' : 'Mode Gelap';
     }
 
     function toggleTheme() {
         applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     }
+
+    function isMobileViewport() {
+        return window.innerWidth <= 768;
+    }
+
+    // Perbarui deskripsi header: Desktop = "Sekolah • Guru: Nama",
+    // Mobile = "Nama Sekolah ; Nama Guru" (jika layar terlalu sempit -> "Nama Guru" saja)
+    function updateHeaderSubtitle() {
+        const subEl = document.getElementById('schoolAndGuruSubtitle');
+        if (!subEl) return;
+
+        const school = state.schoolName || 'Sekolah';
+        const guru = state.guruName || 'Guru';
+
+        if (!isMobileViewport()) {
+            subEl.textContent = `${school} • Guru: ${guru}`;
+            return;
+        }
+
+        const combined = `${school} ; ${guru}`;
+        subEl.textContent = combined;
+
+        // Cek apakah teks gabungan melebihi lebar kotak judul di layar HP
+        if (subEl.clientWidth > 0 && subEl.scrollWidth > subEl.clientWidth + 1) {
+            subEl.textContent = guru;
+        }
+    }
+
+    // Sesuaikan teks tombol Finalisasi di mobile ("Finalisasi" -> "Final" jika tidak muat)
+    function fitMobileFooterLabels() {
+        const btnFin = document.getElementById('btnFinalisasiNilai');
+        if (!btnFin) return;
+        const mobSpan = btnFin.querySelector('.btn-label-mobile');
+        if (!mobSpan || !isMobileViewport()) return;
+
+        if (state.isCurrentClassFinalized) {
+            mobSpan.textContent = 'Buka Final';
+            if (btnFin.clientWidth > 0 && btnFin.scrollWidth > btnFin.clientWidth + 1) {
+                mobSpan.textContent = 'Buka';
+            }
+        } else {
+            mobSpan.textContent = 'Finalisasi';
+            if (btnFin.clientWidth > 0 && btnFin.scrollWidth > btnFin.clientWidth + 1) {
+                mobSpan.textContent = 'Final';
+            }
+        }
+    }
+
+    // Sinkronkan padding atas & bawah .app-shell pada mobile agar tidak tertimpa fixed header/footer
+    function syncMobileFixedOffsets() {
+        const shell = document.querySelector('.app-shell');
+        if (!shell) return;
+        if (!isMobileViewport()) {
+            shell.style.paddingTop = '';
+            shell.style.paddingBottom = '';
+            return;
+        }
+        const headerEl = document.getElementById('pageHeader');
+        const footerEl = document.getElementById('footerPanel');
+        if (headerEl) {
+            shell.style.paddingTop = (headerEl.offsetHeight + 6) + 'px';
+        }
+        if (footerEl) {
+            shell.style.paddingBottom = (footerEl.offsetHeight + 6) + 'px';
+        }
+    }
+
+    function refreshMobileLayoutAdapters() {
+        updateHeaderSubtitle();
+        fitMobileFooterLabels();
+        syncMobileFixedOffsets();
+    }
+
+    window.addEventListener('resize', () => {
+        refreshMobileLayoutAdapters();
+    });
 
     // =========================================================================
     // 3. UTILITAS UI, FORMAT ANGKA & VALIDASI
@@ -1611,6 +2038,16 @@
         return { empty: false, valid: true, value: num };
     }
 
+    function setSaveButtonLabel(isSaving) {
+        const btn = document.getElementById('btnSimpanNilai');
+        if (!btn) return;
+        if (isSaving) {
+            btn.innerHTML = `<span class="btn-label-desktop">Menyimpan...</span><span class="btn-label-mobile">Menyimpan</span>`;
+        } else {
+            btn.innerHTML = `<span class="btn-label-desktop">💾 Simpan Nilai</span><span class="btn-label-mobile">Simpan</span>`;
+        }
+    }
+
     function setUnsavedChanges(flag) {
         state.hasUnsavedChanges = Boolean(flag);
         const btn = document.getElementById('btnSimpanNilai');
@@ -1623,7 +2060,7 @@
         const btn = document.getElementById('btnImportNilai');
         if (!btn) return;
         btn.disabled = !state.currentRombel || state.isCurrentClassFinalized;
-        btn.textContent = '📤 Upload Nilai';
+        btn.innerHTML = `<span class="btn-label-desktop">📤 Upload Nilai</span><span class="btn-label-mobile">Upload</span>`;
         btn.title = state.isCurrentClassFinalized
             ? 'Kelas sudah difinalisasi. Buka finalisasi terlebih dahulu untuk mengubah nilai.'
             : 'Upload file Excel untuk mengisi atau memperbarui nilai rombel ini';
@@ -1652,26 +2089,29 @@
         if (btnTemplate) btnTemplate.disabled = !hasClass;
         updateImportButtonLabel();
 
-        // Tombol Finalisasi Nilai / Buka Finalisasi (150% lebih besar)
+        // Tombol Finalisasi Nilai / Buka Finalisasi
         const btnFin = document.getElementById('btnFinalisasiNilai');
         if (btnFin) {
             btnFin.disabled = !hasClass;
             if (isLocked) {
                 btnFin.classList.add('is-finalized');
-                btnFin.textContent = '🔓 Buka Finalisasi';
+                btnFin.innerHTML = `<span class="btn-label-desktop">🔓 Buka Finalisasi</span><span class="btn-label-mobile">Buka Final</span>`;
                 btnFin.title = 'Klik untuk membuka kunci finalisasi (memerlukan Kode Akses Sekolah)';
             } else {
                 btnFin.classList.remove('is-finalized');
-                btnFin.textContent = '🔒 Finalisasi Nilai';
+                btnFin.innerHTML = `<span class="btn-label-desktop">🔒 Finalisasi Nilai</span><span class="btn-label-mobile">Finalisasi</span>`;
                 btnFin.title = 'Finalisasi nilai agar tampil di halaman Legger Nilai';
             }
         }
 
-        // Badge status finalisasi pada header
+        // Badge status finalisasi pada header (desktop)
         const statusBadge = document.getElementById('finalizedStatusBadge');
         if (statusBadge) {
             statusBadge.classList.toggle('active', isLocked);
         }
+
+        fitMobileFooterLabels();
+        syncMobileFixedOffsets();
     }
 
     function openUnsavedModal(message, onProceed, onCancel) {
@@ -1766,6 +2206,7 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', async () => {
         initTheme();
+        refreshMobileLayoutAdapters();
 
         const rawSession = sessionStorage.getItem('guruData');
         if (!rawSession) {
@@ -1828,6 +2269,7 @@
         const decLabel = dec === 0 ? 'Angka Bulat' : `${dec} Digit Desimal`;
         document.getElementById('globalFormatInfo').textContent =
             `Skala Nilai: ${state.scaleLabel} • Pembulatan: ${decLabel}`;
+        syncMobileFixedOffsets();
     }
 
     async function loadInitialMasterData() {
@@ -1938,9 +2380,10 @@
             if (state.guruRecord.id) myGuruIdSet.add(state.guruRecord.id);
             state.myGuruIds = Array.from(myGuruIdSet);
 
-            const schoolName = s.school_name || 'Sekolah';
-            const guruName = state.guruRecord.name || s.display_name || 'Guru';
-            document.getElementById('schoolAndGuruSubtitle').textContent = `${schoolName} • Guru: ${guruName}`;
+            state.schoolName = s.school_name || 'Sekolah';
+            state.guruName = state.guruRecord.name || s.display_name || 'Guru';
+            updateHeaderSubtitle();
+            syncMobileFixedOffsets();
 
             // Gabungkan teaching_assignments + fallback gurus.mapel_id & rombel_ids
             const validRombelSet = new Set(state.allRombels.map(r => r.id));
@@ -2357,11 +2800,6 @@
 
     // =========================================================================
     // 7. PERHITUNGAN NILAI ASLI, PENGKATROLAN KETAT, NILAI JADI, PERINGKAT & DESKRIPSI
-    //    - Nilai Asli muncul HANYA jika minimal ada 1 nilai UH, PSTS wajib ada,
-    //      dan PSAS wajib ada. Jika belum terpenuhi -> null (tampil strip "-").
-    //    - Nilai Jadi & Katrol HANYA dihitung dari siswa yang sudah memiliki
-    //      Nilai Asli. Siswa tanpa Nilai Asli -> Nilai Jadi tetap null ("-").
-    //    - Deskripsi otomatis muncul segera setelah minimal 1 nilai UH/TP diisi.
     // =========================================================================
     function recalculateAllScores() {
         const cps = state.currentCps;
@@ -2375,7 +2813,6 @@
         students.forEach(st => {
             const sc = state.scoresByStudent[st.id] || { uh: {}, psts: null, psas: null, tambahan: null };
 
-            // Kumpulkan nilai UH yang sudah terisi beserta kalimat TP-nya (abaikan PSTS/PSAS/Tambahan)
             const filledUhValues = [];
             const scoredTpList = [];
             cps.forEach((cp, cpIdx) => {
@@ -2391,7 +2828,6 @@
                 }
             });
 
-            // Auto-generate deskripsi raport dari nilai TP tertinggi & terendah
             const deskripsi = generateRaportDescription(scoredTpList, kkm, state.scaleMax);
 
             const hasMinimalOneUh = filledUhValues.length >= 1;
@@ -2438,7 +2874,6 @@
         });
 
         // Langkah 2: Sistem Pengkatrolan Ketat HANYA pada siswa yang sudah memiliki Nilai Asli
-        // Aturan: Nilai yang sudah di atas nilai_max TIDAK ikut dikatrol (dipertahankan apa adanya).
         const withNilaiAsli = rawResults.filter(r => r.hasNilaiAsli && r.nilaiAsli !== null);
         const targetMin = Number(nilai_min);
         const targetMax = Number(nilai_max);
@@ -2450,7 +2885,6 @@
                 const actualMin = Math.min(...eligibleKatrol.map(r => r.nilaiAsli));
                 const actualMax = Math.max(...eligibleKatrol.map(r => r.nilaiAsli));
 
-                // Katrol diterapkan hanya jika ada nilai di bawah targetMin
                 if (actualMin < targetMin) {
                     eligibleKatrol.forEach(r => {
                         let katrolVal;
@@ -2459,7 +2893,6 @@
                         } else {
                             katrolVal = targetMin;
                         }
-                        // Pastikan ketat berada dalam rentang [targetMin, targetMax]
                         katrolVal = Math.max(targetMin, Math.min(targetMax, katrolVal));
                         r.nilaiKatrol = roundBySetting(katrolVal);
                     });
@@ -2498,7 +2931,7 @@
     }
 
     // =========================================================================
-    // 8. RENDER TABEL INPUT NILAI (THEAD, TBODY, TFOOT JUMLAH & RATA-RATA)
+    // 8. RENDER TABEL INPUT NILAI (TABINDEX VERTIKAL UNTUK NEXT HP & ENTER BAWAH)
     // =========================================================================
     function getScoreCellClass(val) {
         if (val === null || val === undefined || val === '') return 'cell-empty';
@@ -2531,35 +2964,49 @@
             return;
         }
 
+        const totalRows = students.length;
+        const totalInputCols = cps.length + 3; // TP 1..N + PSTS + PSAS + Tambahan
+        const calcTabIndex = (rowIdx, colIdx) => 1 + (colIdx * totalRows) + rowIdx;
+
         const tpColsHtml = cps.map((cp, idx) =>
             `<th title="${escapeHtml(cp.description || '')}">TP ${idx + 1}</th>`
         ).join('');
 
-        const bodyRowsHtml = students.map((st, idx) => {
+        const bodyRowsHtml = students.map((st, rowIdx) => {
             const sc = state.scoresByStudent[st.id];
             const calc = state.calcByStudent[st.id] || { hasNilaiAsli: false, nilaiAsli: null, nilaiJadi: null, rank: null, deskripsi: '' };
 
             const rowRankClass = calc.rank === 1 ? 'rank-row-1' : calc.rank === 2 ? 'rank-row-2' : calc.rank === 3 ? 'rank-row-3' : '';
 
-            const tpInputsHtml = cps.map(cp => {
+            const tpInputsHtml = cps.map((cp, cpIdx) => {
                 const val = sc.uh[cp.id];
                 const displayVal = (val !== null && val !== undefined) ? val : '';
                 const cls = getScoreCellClass(val);
+                const colIdx = cpIdx;
                 return `
                     <td>
                         <input type="text"
                                inputmode="decimal"
+                               enterkeyhint="next"
+                               tabindex="${calcTabIndex(rowIdx, colIdx)}"
                                class="cell-input ${cls}"
                                data-student="${st.id}"
                                data-field="uh"
                                data-cp="${cp.id}"
+                               data-row="${rowIdx}"
+                               data-col="${colIdx}"
                                value="${displayVal}"
                                placeholder="-"
                                oninput="onScoreCellInput(this)"
-                               onblur="onScoreCellBlur(this)">
+                               onblur="onScoreCellBlur(this)"
+                               onkeydown="onScoreCellKeyDown(event, this)">
                     </td>
                 `;
             }).join('');
+
+            const pstsColIdx = cps.length;
+            const psasColIdx = cps.length + 1;
+            const tambahColIdx = cps.length + 2;
 
             const pstsVal = (sc.psts !== null && sc.psts !== undefined) ? sc.psts : '';
             const psasVal = (sc.psas !== null && sc.psas !== undefined) ? sc.psas : '';
@@ -2571,26 +3018,38 @@
 
             return `
                 <tr id="studentRow_${st.id}" class="${rowRankClass}">
-                    <td class="sticky-col-no">${idx + 1}</td>
+                    <td class="col-no">${rowIdx + 1}</td>
                     <td class="sticky-col-name student-name-cell" title="${escapeHtml(st.full_name)}">${escapeHtml(st.full_name)}</td>
                     ${tpInputsHtml}
                     <td>
-                        <input type="text" inputmode="decimal" class="cell-input ${getScoreCellClass(sc.psts)}"
+                        <input type="text" inputmode="decimal" enterkeyhint="next"
+                               tabindex="${calcTabIndex(rowIdx, pstsColIdx)}"
+                               class="cell-input ${getScoreCellClass(sc.psts)}"
                                data-student="${st.id}" data-field="psts"
+                               data-row="${rowIdx}" data-col="${pstsColIdx}"
                                value="${pstsVal}" placeholder="-"
-                               oninput="onScoreCellInput(this)" onblur="onScoreCellBlur(this)">
+                               oninput="onScoreCellInput(this)" onblur="onScoreCellBlur(this)"
+                               onkeydown="onScoreCellKeyDown(event, this)">
                     </td>
                     <td>
-                        <input type="text" inputmode="decimal" class="cell-input ${getScoreCellClass(sc.psas)}"
+                        <input type="text" inputmode="decimal" enterkeyhint="next"
+                               tabindex="${calcTabIndex(rowIdx, psasColIdx)}"
+                               class="cell-input ${getScoreCellClass(sc.psas)}"
                                data-student="${st.id}" data-field="psas"
+                               data-row="${rowIdx}" data-col="${psasColIdx}"
                                value="${psasVal}" placeholder="-"
-                               oninput="onScoreCellInput(this)" onblur="onScoreCellBlur(this)">
+                               oninput="onScoreCellInput(this)" onblur="onScoreCellBlur(this)"
+                               onkeydown="onScoreCellKeyDown(event, this)">
                     </td>
                     <td>
-                        <input type="text" inputmode="decimal" class="cell-input cell-tambahan"
+                        <input type="text" inputmode="decimal" enterkeyhint="next"
+                               tabindex="${calcTabIndex(rowIdx, tambahColIdx)}"
+                               class="cell-input cell-tambahan"
                                data-student="${st.id}" data-field="tambahan"
+                               data-row="${rowIdx}" data-col="${tambahColIdx}"
                                value="${tambahVal}" placeholder="0"
-                               oninput="onScoreCellInput(this)" onblur="onScoreCellBlur(this)">
+                               oninput="onScoreCellInput(this)" onblur="onScoreCellBlur(this)"
+                               onkeydown="onScoreCellKeyDown(event, this)">
                     </td>
                     <td>
                         <span class="calc-pill ${asliCls}" id="nilaiAsli_${st.id}">${formatDisplayNumber(calc.nilaiAsli)}</span>
@@ -2609,10 +3068,10 @@
         }).join('');
 
         wrapper.innerHTML = `
-            <table class="grade-table">
+            <table class="grade-table" data-total-rows="${totalRows}" data-total-cols="${totalInputCols}">
                 <thead>
                     <tr>
-                        <th rowspan="2" class="sticky-col-no">No</th>
+                        <th rowspan="2" class="col-no">No</th>
                         <th rowspan="2" class="sticky-col-name">Nama Siswa</th>
                         <th colspan="${cps.length}">Nilai UH (${cps.length} TP)</th>
                         <th rowspan="2">Nilai PSTS</th>
@@ -2638,6 +3097,89 @@
         `;
     }
 
+    // =========================================================================
+    // 8B. NAVIGASI POINTER SEL INPUT NILAI
+    //     - Enter (Laptop) / Tombol "Berikutnya" (HP) -> Geser ke BAWAH
+    //     - Tab (Keyboard) -> Geser ke KANAN (Shift+Tab -> KIRI)
+    //     - Panah Atas / Bawah -> Geser ke ATAS / BAWAH
+    // =========================================================================
+    function focusGradeCell(targetRow, targetCol) {
+        const selector = `#gradeTableWrapper .cell-input[data-row="${targetRow}"][data-col="${targetCol}"]:not(:disabled)`;
+        const target = document.querySelector(selector);
+        if (target) {
+            target.focus();
+            if (typeof target.select === 'function') {
+                target.select();
+            }
+            target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            return true;
+        }
+        return false;
+    }
+
+    function onScoreCellKeyDown(event, inputEl) {
+        const key = event.key;
+        const row = parseInt(inputEl.dataset.row, 10);
+        const col = parseInt(inputEl.dataset.col, 10);
+        if (isNaN(row) || isNaN(col)) return;
+
+        const tableEl = inputEl.closest('table.grade-table');
+        const totalRows = tableEl ? parseInt(tableEl.dataset.totalRows, 10) : state.currentStudents.length;
+        const totalCols = tableEl ? parseInt(tableEl.dataset.totalCols, 10) : (state.currentCps.length + 3);
+
+        // 1. Tombol ENTER (Laptop) atau "Berikutnya" (HP yang mengirim Enter) -> Geser ke BAWAH
+        if (key === 'Enter' || event.keyCode === 13) {
+            event.preventDefault();
+            if (event.shiftKey) {
+                if (row > 0) focusGradeCell(row - 1, col);
+                else if (col > 0) focusGradeCell(totalRows - 1, col - 1);
+            } else {
+                if (row + 1 < totalRows) {
+                    focusGradeCell(row + 1, col);
+                } else if (col + 1 < totalCols) {
+                    // Jika sudah baris terakhir pada kolom ini, lanjut ke baris pertama kolom berikutnya
+                    focusGradeCell(0, col + 1);
+                }
+            }
+            return;
+        }
+
+        // 2. Tombol TAB keyboard -> Geser ke KANAN (Shift+Tab ke KIRI)
+        //    Catatan: Pada HP, tombol virtual "Berikutnya" mengikuti tabindex vertikal (ke bawah)
+        if (key === 'Tab' || event.keyCode === 9) {
+            const isMobileTouchKeyboard = window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 768;
+            if (isMobileTouchKeyboard && !event.shiftKey) {
+                // Jika keyboard virtual HP mengirim keyCode 9 untuk tombol "Berikutnya", geser ke bawah
+                event.preventDefault();
+                if (row + 1 < totalRows) {
+                    focusGradeCell(row + 1, col);
+                } else if (col + 1 < totalCols) {
+                    focusGradeCell(0, col + 1);
+                }
+                return;
+            }
+
+            event.preventDefault();
+            if (event.shiftKey) {
+                if (col > 0) focusGradeCell(row, col - 1);
+                else if (row > 0) focusGradeCell(row - 1, totalCols - 1);
+            } else {
+                if (col + 1 < totalCols) focusGradeCell(row, col + 1);
+                else if (row + 1 < totalRows) focusGradeCell(row + 1, 0);
+            }
+            return;
+        }
+
+        // 3. Tombol Panah Bawah / Atas
+        if (key === 'ArrowDown') {
+            event.preventDefault();
+            if (row + 1 < totalRows) focusGradeCell(row + 1, col);
+        } else if (key === 'ArrowUp') {
+            event.preventDefault();
+            if (row > 0) focusGradeCell(row - 1, col);
+        }
+    }
+
     function buildRankBadgeHtml(rank) {
         if (rank === null || rank === undefined || rank === '' || rank === '-') {
             return `<span class="rank-badge rank-other">-</span>`;
@@ -2652,7 +3194,6 @@
         const students = state.currentStudents;
         const cps = state.currentCps;
 
-        // Rekap per TP hanya dari siswa yang sudah terisi nilainya
         const tpStats = cps.map(cp => {
             let sum = 0;
             let count = 0;
@@ -2691,8 +3232,8 @@
 
         return `
             <tr class="summary-sum-row">
-                <td class="sticky-col-no">Σ</td>
-                <td class="sticky-col-name" style="text-align:left; padding-left:8px;">Jumlah Nilai</td>
+                <td class="col-no">Σ</td>
+                <td class="sticky-col-name" style="text-align:left; padding-left:7px;">Jumlah Nilai</td>
                 ${sumTpCells}
                 <td>${fmtSum(sumPsts, cntPsts)}</td>
                 <td>${fmtSum(sumPsas, cntPsas)}</td>
@@ -2703,8 +3244,8 @@
                 <td>-</td>
             </tr>
             <tr class="summary-avg-row">
-                <td class="sticky-col-no">x̄</td>
-                <td class="sticky-col-name" style="text-align:left; padding-left:8px;">Rata-rata</td>
+                <td class="col-no">x̄</td>
+                <td class="sticky-col-name" style="text-align:left; padding-left:7px;">Rata-rata</td>
                 ${avgTpCells}
                 <td>${fmtAvg(sumPsts, cntPsts)}</td>
                 <td>${fmtAvg(sumPsas, cntPsas)}</td>
@@ -2789,7 +3330,6 @@
         const cpId = inputEl.dataset.cp;
         const allowNegative = field === 'tambahan';
 
-        // Saring karakter non-angka secara ketat (izinkan angka & 1 titik/koma desimal)
         let raw = inputEl.value.replace(',', '.');
         let cleaned = '';
         let hasDot = false;
@@ -2820,7 +3360,6 @@
         const num = Number(cleaned);
         if (!Number.isFinite(num)) return;
 
-        // Validasi rentang nilai
         if (!allowNegative && (num < 0 || num > state.scaleMax)) {
             showToast(`Rentang nilai harus antara 0 sampai ${state.scaleMax}.`, 'error');
             const clamped = Math.max(0, Math.min(state.scaleMax, num));
@@ -2964,7 +3503,7 @@
 
         const btn = document.getElementById('btnSimpanNilai');
         btn.disabled = true;
-        btn.textContent = 'Menyimpan...';
+        setSaveButtonLabel(true);
 
         try {
             const mapel = state.currentMapel;
@@ -2994,7 +3533,6 @@
                 throw new Error('Gagal menyimpan KKM/Bobot/Katrol pada tabel "mapels" (periksa policy RLS tabel mapels di Supabase).');
             }
 
-            // Update cache mapel lokal & semua opsi kelas yang memakai mapel sama
             mapel.kkm_per_tingkat = updatedKkmMap;
             mapel.bobot_uh = state.config.bobot_uh;
             mapel.bobot_psts = state.config.bobot_psts;
@@ -3102,7 +3640,7 @@
             btn.disabled = false;
             return false;
         } finally {
-            btn.textContent = '💾 Simpan Nilai';
+            setSaveButtonLabel(false);
             btn.disabled = !state.hasUnsavedChanges || state.isCurrentClassFinalized;
         }
     }
@@ -3129,9 +3667,8 @@
 
         const rombelName = state.currentRombel.name;
         const sheetName = sanitizeExcelSheetName(rombelName);
-        const studentsToExport = state.currentStudents.slice(0, 50); // Maksimal 50 baris siswa
+        const studentsToExport = state.currentStudents.slice(0, 50);
 
-        // Header kolom: No, Nama Siswa, Nama Kelas, TP 1..TP 10 lengkap, PSTS, PSAS
         const headers = [
             'No',
             'Nama Siswa',
@@ -3164,15 +3701,14 @@
 
         const ws = XLSX.utils.aoa_to_sheet(sheetRows);
 
-        // Atur lebar kolom agar rapi saat dibuka di Excel
         ws['!cols'] = [
-            { wch: 5 },   // No
-            { wch: 30 },  // Nama Siswa
-            { wch: 14 },  // Nama Kelas
+            { wch: 5 },
+            { wch: 30 },
+            { wch: 14 },
             { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 8 },
             { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 8 },
-            { wch: 9 },   // PSTS
-            { wch: 9 }    // PSAS
+            { wch: 9 },
+            { wch: 9 }
         ];
 
         const wb = XLSX.utils.book_new();
@@ -3295,7 +3831,6 @@
             return;
         }
 
-        // Ambil baris data non-kosong (maks 50 baris)
         const dataRows = rows.slice(1).filter(r =>
             r.some(cell => String(cell ?? '').trim() !== '')
         );
@@ -3331,7 +3866,6 @@
                 return;
             }
 
-            // Jika kolom Nama Kelas ada & diisi, pastikan sesuai rombel aktif
             if (colNamaKelas !== -1) {
                 const rawKelas = String(row[colNamaKelas] ?? '').trim();
                 if (rawKelas && rawKelas.toLowerCase() !== state.currentRombel.name.trim().toLowerCase()) {
@@ -3340,7 +3874,6 @@
             }
 
             const validateScoreCell = (rawVal, label) => {
-                // Siswa yang tidak ada nilainya / kosong tetap diterima
                 const parsed = parseStrictNumber(rawVal);
                 if (parsed.empty) return null;
                 if (!parsed.valid) {
@@ -3371,7 +3904,6 @@
             });
         });
 
-        // Jika ada 1 saja error validasi -> TOLAK seluruh import & tampilkan keterangan detail
         if (errors.length > 0) {
             showImportValidationErrors(errors);
             return;
@@ -3421,7 +3953,6 @@
         const classLabel = `${state.currentRombel.name} — ${state.currentMapel.name}`;
 
         if (!state.isCurrentClassFinalized) {
-            // Mode: Finalisasi Nilai
             document.getElementById('finalisasiClassChip').textContent = `📚 ${classLabel}`;
             const unsavedNote = document.getElementById('finalisasiUnsavedNote');
             if (unsavedNote) {
@@ -3429,7 +3960,6 @@
             }
             openModal('modalConfirmFinalisasi');
         } else {
-            // Mode: Buka Finalisasi (membutuhkan Kode Akses Sekolah)
             document.getElementById('bukaFinalisasiClassChip').textContent = `📚 ${classLabel}`;
             const codeInput = document.getElementById('inputKodeAksesSekolah');
             const errText = document.getElementById('kodeAksesErrorText');
@@ -3448,7 +3978,6 @@
         const activeYearId = state.activeYear ? state.activeYear.id : null;
         const semId = state.activeSemester ? state.activeSemester.id : null;
 
-        // 1. Cari baris teaching_assignments yang sudah ada untuk rombel + mapel aktif
         let targetId = state.currentAssignment && state.currentAssignment.id ? state.currentAssignment.id : null;
         if (!targetId) {
             let findQ = db.from('teaching_assignments')
@@ -3477,7 +4006,6 @@
             }
             return updRows[0];
         } else {
-            // Jika assignment berasal dari fallback gurus.rombel_ids, buat baris teaching_assignments baru
             const payload = {
                 school_id: state.schoolId,
                 guru_id: guruId,
@@ -3494,7 +4022,6 @@
                 .insert([payload])
                 .select('*');
 
-            // Fallback jika kolom semester_id tidak tersedia pada skema teaching_assignments
             if (insErr && semId && String(insErr.message || '').toLowerCase().includes('semester_id')) {
                 delete payload.semester_id;
                 const retry = await db.from('teaching_assignments').insert([payload]).select('*');
@@ -3513,7 +4040,6 @@
         btn.textContent = 'Memproses...';
 
         try {
-            // Jika ada perubahan yang belum disimpan, simpan otomatis terlebih dahulu
             if (state.hasUnsavedChanges) {
                 const savedOk = await saveCurrentRombelGrades();
                 if (!savedOk) {
@@ -3568,7 +4094,6 @@
         if (errText) errText.classList.remove('show');
 
         try {
-            // Verifikasi Kode Akses Sekolah ke tabel schools di Supabase
             const { data: schoolData, error: schoolErr } = await db
                 .from('schools')
                 .select('access_code')
@@ -3592,7 +4117,6 @@
                 return;
             }
 
-            // Kode akses benar -> buka finalisasi khusus kelas & mapel aktif
             const updatedAssignment = await persistFinalizationStatus(false);
             state.currentAssignment = updatedAssignment;
             state.isCurrentClassFinalized = false;
