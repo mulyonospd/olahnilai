@@ -930,6 +930,46 @@
             border-color: var(--success) !important;
         }
 
+        /* ==================== MODAL PASTE DATA PENDAFTARAN (DASHBOARD DEV) ==================== */
+        #pasteRegisterModal {
+            z-index: 1250;
+        }
+        #pasteRegisterModal .modal-card {
+            max-width: 480px;
+        }
+        .paste-register-textarea {
+            width: 100%;
+            min-height: 126px; /* Tinggi awal 5 baris */
+            max-height: 52vh;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 9px;
+            background-color: var(--input-bg);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            overflow-y: hidden;
+            resize: none;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .paste-register-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+        }
+        .paste-modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .paste-modal-actions button {
+            flex: 1;
+        }
+
         /* ==================== SEMBUNYIKAN QR CODE REGISTER DI TAMPILAN HP ==================== */
         /* Hanya tampil di Laptop/PC atau HP dengan mode Desktop View (viewport >= 951px) */
         @media (max-width: 950px) {
@@ -1177,6 +1217,37 @@
             </div>
         </div>
 
+        <!-- Modal Paste Data Pendaftaran Sekolah (Khusus Developer) -->
+        <div id="pasteRegisterModal" class="modal-overlay" onclick="handleOverlayClick(event, 'pasteRegisterModal')">
+            <div class="modal-card">
+                <button type="button" class="modal-close" onclick="closePasteRegisterModal()" title="Tutup">&times;</button>
+                <div style="margin-bottom: 12px; padding-right: 28px;">
+                    <h3 style="font-size: 1.12rem; color: var(--text-dark); display: flex; align-items: center; gap: 8px; margin: 0;">
+                        <span>📋</span> <span>Paste Data Pendaftaran</span>
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.84rem; margin-top: 4px;">
+                        Tempel teks pendaftaran untuk mengisi otomatis form sekolah baru.
+                    </p>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <textarea id="pasteRegisterTextarea" class="paste-register-textarea" rows="5" wrap="soft" placeholder="Pendaftaran Aplikasi Nilai Pro&#10;Nama Sekolah = SD NEGERI 1 AWAN&#10;Tingkat = SD/MI&#10;Jumlah Rombel = 6&#10;Nama Pemesan = AMRULLOH" oninput="autoResizePasteTextarea(this)"></textarea>
+                </div>
+                <div id="pasteModalStatus" class="message" style="text-align: left;"></div>
+                <div class="paste-modal-actions">
+                    <button type="button" class="btn-outline" id="btnClipboardPaste" onclick="pasteFromClipboardToBox()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                        </svg>
+                        <span>Paste</span>
+                    </button>
+                    <button type="button" class="btn-success" id="btnProcessPasteNext" onclick="processPastedRegistrationText()">
+                        <span>Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- Modal Kelola Periode Per Sekolah (Khusus Developer) -->
         <div id="periodeModal" class="modal-overlay" onclick="handleOverlayClick(event, 'periodeModal')">
             <div class="modal-card modal-lg">
@@ -1297,8 +1368,14 @@
                                 </div>
                             </div>
                             
-                            <!-- Tombol Simpan / Batal -->
+                            <!-- Tombol Icon Paste, Simpan & Batal -->
                             <div class="form-group" style="flex: 0 0 auto; display: flex; gap: 6px;">
+                                <button type="button" class="btn-outline" id="btnOpenPasteModal" onclick="openPasteRegisterModal()" title="Paste Data Pendaftaran Sekolah" aria-label="Paste Data Pendaftaran Sekolah" style="width: 40px; min-width: 40px; padding: 0;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                    </svg>
+                                </button>
                                 <button class="btn-success" id="btnSaveSchool" onclick="triggerSimpanSekolah()" style="width: auto; min-width: 92px;">Simpan</button>
                                 <button class="btn-secondary hidden" id="btnCancelEdit" onclick="resetFormSekolah()" style="width: auto; min-width: 72px;">Batal</button>
                             </div>
@@ -3920,6 +3997,163 @@
                 closeRegisterPopup();
             }
         });
+
+        /* ==================== FITUR PASTE OTOMATIS REGISTRASI SEKOLAH (DASHBOARD DEV) ==================== */
+        function openPasteRegisterModal() {
+            const modal = document.getElementById('pasteRegisterModal');
+            const textarea = document.getElementById('pasteRegisterTextarea');
+            const statusEl = document.getElementById('pasteModalStatus');
+            if (!modal || !textarea) return;
+
+            textarea.value = '';
+            textarea.style.height = '126px';
+            textarea.style.overflowY = 'hidden';
+            if (statusEl) statusEl.innerText = '';
+
+            modal.classList.add('active');
+            setTimeout(() => textarea.focus(), 60);
+        }
+
+        function closePasteRegisterModal() {
+            const modal = document.getElementById('pasteRegisterModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        // Menyesuaikan tinggi textarea secara otomatis (minimal 5 baris, memanjang sesuai isi teks)
+        function autoResizePasteTextarea(el) {
+            if (!el) return;
+            const minHeight = 126;
+            const maxHeight = Math.max(220, Math.round(window.innerHeight * 0.52));
+
+            el.style.height = 'auto';
+            const targetHeight = Math.max(minHeight, el.scrollHeight + 4);
+
+            if (targetHeight > maxHeight) {
+                el.style.height = maxHeight + 'px';
+                el.style.overflowY = 'auto';
+            } else {
+                el.style.height = targetHeight + 'px';
+                el.style.overflowY = 'hidden';
+            }
+        }
+
+        // Menempelkan teks dari memory clipboard ke dalam kotak textbox
+        async function pasteFromClipboardToBox() {
+            const textarea = document.getElementById('pasteRegisterTextarea');
+            if (!textarea) return;
+
+            if (!navigator.clipboard || !navigator.clipboard.readText) {
+                textarea.focus();
+                showAutoMessage('pasteModalStatus', 'Browser tidak mendukung baca clipboard otomatis. Silakan tempel manual (Ctrl+V).', true);
+                return;
+            }
+
+            try {
+                const clipText = await navigator.clipboard.readText();
+                if (!clipText || !clipText.trim()) {
+                    showAutoMessage('pasteModalStatus', 'Clipboard kosong! Salin teks pendaftaran terlebih dahulu.', true);
+                    textarea.focus();
+                    return;
+                }
+
+                textarea.value = clipText;
+                autoResizePasteTextarea(textarea);
+                textarea.focus();
+                showAutoMessage('pasteModalStatus', '✅ Teks berhasil ditempel dari clipboard!');
+            } catch (err) {
+                textarea.focus();
+                showAutoMessage('pasteModalStatus', 'Izin clipboard diblokir browser. Silakan tempel manual (Ctrl+V / tahan & Tempel).', true);
+            }
+        }
+
+        // Menyamakan format Tingkat pendaftaran dengan opsi dropdown di form Dev (SD/MI, SMP/MTs, SMA/SMK)
+        function normalizeTingkatSekolah(rawTingkat) {
+            const upper = String(rawTingkat || '').trim().toUpperCase();
+            if (!upper) return '';
+            if (upper.includes('SMP') || upper.includes('MTS')) return 'SMP/MTs';
+            if (upper.includes('SMA') || upper.includes('SMK') || upper.includes('MA')) return 'SMA/SMK';
+            if (upper.includes('SD') || upper.includes('MI')) return 'SD/MI';
+            return '';
+        }
+
+        // Memproses teks hasil paste & mengisi otomatis Nama Sekolah, Tingkat, dan Jumlah Rombel ke form
+        function processPastedRegistrationText() {
+            const textarea = document.getElementById('pasteRegisterTextarea');
+            const rawText = textarea ? textarea.value.trim() : '';
+
+            if (!rawText) {
+                showAutoMessage('pasteModalStatus', 'Kotak teks masih kosong! Klik "Paste" atau tempel teks pendaftaran.', true);
+                if (textarea) textarea.focus();
+                return;
+            }
+
+            let parsedSchoolName = '';
+            let parsedTingkat = '';
+            let parsedRombel = '';
+
+            const lines = rawText.split(/\r?\n/);
+            lines.forEach(line => {
+                const cleanLine = line.trim();
+                const match = cleanLine.match(/^([^=:]+?)\s*[=:]\s*(.+)$/);
+                if (!match) return;
+
+                const key = match[1].trim().toLowerCase();
+                const val = match[2].trim();
+
+                if (key.includes('nama sekolah') || key === 'sekolah') {
+                    parsedSchoolName = val.replace(/\s+/g, ' ').toUpperCase();
+                } else if (key.includes('tingkat') || key.includes('jenjang')) {
+                    parsedTingkat = normalizeTingkatSekolah(val);
+                } else if (key.includes('rombel')) {
+                    const numMatch = val.match(/\d+/);
+                    if (numMatch) {
+                        const rombelInt = parseInt(numMatch[0], 10);
+                        if (!isNaN(rombelInt) && rombelInt >= 1) {
+                            parsedRombel = String(rombelInt);
+                        }
+                    }
+                }
+            });
+
+            if (!parsedSchoolName && !parsedTingkat && !parsedRombel) {
+                showAutoMessage('pasteModalStatus', 'Format teks tidak dikenali! Pastikan memuat Nama Sekolah, Tingkat, atau Jumlah Rombel.', true);
+                if (textarea) textarea.focus();
+                return;
+            }
+
+            // Pastikan form dalam mode Registrasi Sekolah Baru jika sebelumnya sedang mode Edit
+            const editIdEl = document.getElementById('editSchoolId');
+            if (editIdEl && editIdEl.value !== '') {
+                resetFormSekolah();
+            }
+
+            const schoolNameInput = document.getElementById('schoolName');
+            const tingkatSelect = document.getElementById('schoolTingkat');
+            const rombelInput = document.getElementById('maxRombel');
+
+            if (parsedSchoolName && schoolNameInput) {
+                schoolNameInput.value = parsedSchoolName;
+                handleSchoolNameInput(schoolNameInput);
+            }
+            if (parsedTingkat && tingkatSelect) {
+                tingkatSelect.value = parsedTingkat;
+            }
+            if (parsedRombel && rombelInput) {
+                toggleRombelLock();
+                rombelInput.value = parsedRombel;
+            }
+
+            closePasteRegisterModal();
+
+            const formCard = document.getElementById('devFormCard');
+            if (formCard) {
+                formCard.style.boxShadow = '0 0 0 3px rgba(22, 163, 74, 0.45)';
+                setTimeout(() => { formCard.style.boxShadow = ''; }, 900);
+            }
+
+            showToast('✅ Data pendaftaran berhasil diterapkan ke form!', true);
+            if (schoolNameInput) schoolNameInput.focus();
+        }
 
         /* ==================== INISIALISASI HALAMAN ==================== */
         resetUI();
