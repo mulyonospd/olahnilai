@@ -564,6 +564,191 @@ input[type="number"] {
 }
 
 
+
+        /* ==================== 9. PENYESUAIAN KHUSUS TAMPILAN HP (MOBILE VIEW <= 768px) ==================== */
+        .title-mobile,
+        .btn-label-mobile,
+        .footer-mobile-summary {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body.dashboard-mode {
+                padding: 10px 10px 64px 10px;
+            }
+
+            /* Header Atas: 1 baris (Admin Sekolah di kiri, Logout di kanan; subjudul & badge periode disembunyikan) */
+            .dashboard-header {
+                top: 6px;
+                flex-wrap: nowrap;
+                padding: 10px 14px;
+                gap: 10px;
+                margin-bottom: 12px;
+            }
+            .header-title-wrap {
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+            .dashboard-header h2 {
+                font-size: 1.08rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .title-desktop {
+                display: none;
+            }
+            .title-mobile {
+                display: inline;
+            }
+            .header-subtitle {
+                display: none;
+            }
+            .header-right-actions {
+                width: auto !important;
+                flex-shrink: 0;
+                justify-content: flex-end !important;
+                flex-wrap: nowrap;
+                gap: 8px;
+            }
+            #activePeriodeBadge {
+                display: none !important;
+            }
+            .btn-header-logout {
+                height: 34px;
+                padding: 0 12px;
+                font-size: 0.84rem;
+                border-radius: 8px;
+            }
+
+            /* Tombol Master Data Administrasi: sejajar 1 baris (3 kolom ringkas: Rombel, Mapel, Guru) */
+            .master-admin-card {
+                padding: 12px 14px !important;
+                margin-bottom: 12px;
+            }
+            .master-admin-card .section-heading-bright {
+                font-size: 1.02rem;
+                margin-bottom: 10px !important;
+                padding-bottom: 8px !important;
+            }
+            .master-admin-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+            }
+            .master-admin-btn {
+                width: 100% !important;
+                min-width: 0;
+                height: 36px;
+                padding: 0 6px;
+                font-size: 0.82rem;
+                border-radius: 8px;
+                gap: 4px;
+            }
+            .btn-label-desktop {
+                display: none;
+            }
+            .btn-label-mobile {
+                display: inline;
+            }
+
+            /* Sembunyikan legenda 3 indikator warna matriks pada tampilan HP */
+            .matrix-card {
+                padding: 14px 12px !important;
+            }
+            .matrix-legend {
+                display: none !important;
+            }
+
+            /* Footer Bawah Ringkas: tepat 1 baris (Ikon Tema | Ringkasan Sekolah | Ikon Traktir Kopi) */
+            .app-bottom-footer {
+                padding: 6px 10px;
+                gap: 8px;
+                min-height: 48px;
+                flex-wrap: nowrap !important;
+            }
+            .theme-toggle-btn {
+                width: 36px;
+                min-width: 36px;
+                height: 36px;
+                padding: 0;
+                border-radius: 9px;
+                font-size: 1.05rem;
+                justify-content: center;
+            }
+            .theme-toggle-btn .theme-label {
+                display: none;
+            }
+            .footer-dynamic-area {
+                flex: 1 1 0;
+                min-width: 0;
+                gap: 8px;
+            }
+            .footer-home-wrap,
+            .footer-subpage-wrap {
+                flex-wrap: nowrap !important;
+                gap: 8px;
+                align-items: center;
+            }
+            .footer-license-group {
+                display: none !important;
+            }
+            .footer-mobile-summary {
+                display: block;
+                flex: 1 1 0;
+                min-width: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: var(--text-dark);
+                text-align: center;
+                padding: 0 4px;
+                line-height: 1.2;
+            }
+            .btn-traktir-kopi {
+                width: 36px;
+                min-width: 36px;
+                height: 36px;
+                padding: 0;
+                border-radius: 50%;
+                font-size: 1.05rem;
+                justify-content: center;
+            }
+            .btn-traktir-kopi .traktir-label {
+                display: none;
+            }
+
+            /* Footer Sub-Halaman pada HP tetap rapi 1 baris */
+            .footer-subpage-title {
+                width: auto !important;
+                order: 0 !important;
+                flex: 1 1 0;
+                min-width: 0;
+                font-size: 0.92rem !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                text-align: center;
+            }
+            .btn-back-footer {
+                height: 34px;
+                padding: 0 10px;
+                font-size: 0.8rem;
+                border-radius: 8px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .master-admin-btn {
+                font-size: 0.76rem;
+                padding: 0 4px;
+            }
+            .footer-mobile-summary {
+                font-size: 0.74rem;
+            }
+        }
+
     </style>
 </head>
 <body class="dashboard-mode">
@@ -820,16 +1005,16 @@ input[type="number"] {
 
         <!-- ==================== HEADER DASHBOARD ==================== -->
         <div class="dashboard-header">
-            <div>
-                <h2 id="adminSchoolNameTitle">Dashboard Admin Sekolah</h2>
-                <p>Panel Pengelolaan Administrasi & Akademik</p>
+            <div class="header-title-wrap">
+                <h2 id="adminSchoolNameTitle"><span class="title-desktop">Dashboard Admin Sekolah</span><span class="title-mobile">Admin Sekolah</span></h2>
+                <p class="header-subtitle">Panel Pengelolaan Administrasi & Akademik</p>
             </div>
             <!-- KETERANGAN: Indikator Periode Tahun Ajaran & Semester Aktif + Tombol Logout -->
             <div class="header-right-actions">
                 <div id="activePeriodeBadge" class="periode-badge" title="Periode Tahun Ajaran & Semester Aktif">
                     📅 Memuat periode...
                 </div>
-                <button class="btn-danger" onclick="confirmLogout()" style="width: auto;">Logout</button>
+                <button class="btn-danger btn-header-logout" onclick="confirmLogout()" style="width: auto;">Logout</button>
             </div>
         </div>
 
@@ -839,12 +1024,12 @@ input[type="number"] {
 
                 <!-- Kolom 1 (75%) -->
                 <div class="home-left-col">
-                    <div class="card" style="padding: 14px 20px;">
+                    <div class="card master-admin-card" style="padding: 14px 20px;">
                 <h3 class="section-heading-bright" style="margin-bottom: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Master Data Administrasi</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;">
-                    <button class="btn-outline" onclick="showRombelSection()" style="justify-content: center; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary);">📁 Data Rombel & Murid</button>
-                    <button class="btn-outline" onclick="showMapelSection()" style="justify-content: center; border-color: var(--success); box-shadow: 0 0 0 1px var(--success);">📚 Master Mapel</button>
-                    <button class="btn-outline" onclick="showGuruSection()" style="justify-content: center; border-color: var(--warning); box-shadow: 0 0 0 1px var(--warning);">👨‍🏫 Data Guru</button>
+                <div class="master-admin-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;">
+                    <button class="btn-outline master-admin-btn" onclick="showRombelSection()" style="justify-content: center; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary);"><span class="btn-label-desktop">📁 Data Rombel & Murid</span><span class="btn-label-mobile">📁 Rombel</span></button>
+                    <button class="btn-outline master-admin-btn" onclick="showMapelSection()" style="justify-content: center; border-color: var(--success); box-shadow: 0 0 0 1px var(--success);"><span class="btn-label-desktop">📚 Master Mapel</span><span class="btn-label-mobile">📚 Mapel</span></button>
+                    <button class="btn-outline master-admin-btn" onclick="showGuruSection()" style="justify-content: center; border-color: var(--warning); box-shadow: 0 0 0 1px var(--warning);"><span class="btn-label-desktop">👨‍🏫 Data Guru</span><span class="btn-label-mobile">👨‍🏫 Guru</span></button>
                     
                 </div>
             </div>
@@ -1231,7 +1416,7 @@ input[type="number"] {
 
     <!-- ==================== FOOTER TERPADU (TEMA, LISENSI/SUB-HALAMAN, TRAKTIR KOPI / KEMBALI) ==================== -->
     <footer class="app-bottom-footer" id="appBottomFooter">
-        <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="btnThemeToggle">☀️ Mode Terang</button>
+        <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="btnThemeToggle" title="Ganti Tema" aria-label="Ganti Tema"><span class="theme-icon">☀️</span><span class="theme-label"> Mode Terang</span></button>
 
         <div class="footer-dynamic-area">
             <!-- Konten Footer Halaman Utama: Informasi Lisensi Sekolah & Tombol Traktir Kopi (Free User) -->
@@ -1245,8 +1430,9 @@ input[type="number"] {
                         <div class="license-pill"><span class="lbl">Rombel Maks:</span><strong id="dispMaxRombel">-</strong></div>
                     </div>
                 </div>
-                <button type="button" id="btnTraktirKopi" class="btn-traktir-kopi hidden" onclick="openTraktirKopiModal()" title="Dukung pengembangan Sistem Nilai Pro">
-                    ☕ Traktir Kopi
+                <div id="footerMobileSummary" class="footer-mobile-summary" title="Ringkasan Sekolah">-</div>
+                <button type="button" id="btnTraktirKopi" class="btn-traktir-kopi hidden" onclick="openTraktirKopiModal()" title="Dukung pengembangan Sistem Nilai Pro" aria-label="Traktir Kopi">
+                    <span class="traktir-icon">☕</span><span class="traktir-label"> Traktir Kopi</span>
                 </button>
             </div>
 
@@ -1347,7 +1533,16 @@ input[type="number"] {
             if (event.key === "Escape") { document.querySelectorAll('.modal-overlay.active').forEach(modal => modal.classList.remove('active')); }
         });
         function handleOverlayClick(event, modalId) { if (event.target.id === modalId) document.getElementById(modalId).classList.remove('active'); }
-        function updateThemeBtnText(theme) { const btn = document.getElementById('btnThemeToggle'); if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap'; }
+        function updateThemeBtnText(theme) {
+            const btn = document.getElementById('btnThemeToggle');
+            if (!btn) return;
+            const isDark = theme === 'dark';
+            btn.innerHTML = isDark
+                ? '<span class="theme-icon">☀️</span><span class="theme-label"> Mode Terang</span>'
+                : '<span class="theme-icon">🌙</span><span class="theme-label"> Mode Gelap</span>';
+            btn.title = isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap';
+            btn.setAttribute('aria-label', btn.title);
+        }
         function toggleTheme() {
             const htmlEl = document.documentElement;
             if (htmlEl.getAttribute('data-theme') === 'dark') {
@@ -1451,6 +1646,8 @@ input[type="number"] {
                 else btnTraktir.classList.add('hidden');
             }
             setFooterMode('home');
+            updateMobileFooterSummary();
+            requestAnimationFrame(updateMobileFooterSummary);
             loadDashboardData();
         }
 
@@ -1485,6 +1682,31 @@ input[type="number"] {
         // ==================== HELPER FOOTER DINAMIS & TRAKTIR KOPI ====================
         let activeSubpageSection = 'home';
 
+        function updateMobileFooterSummary() {
+            const summaryEl = document.getElementById('footerMobileSummary');
+            if (!summaryEl || !currentSchoolAdmin) return;
+
+            const schoolName = (currentSchoolAdmin.name || '-').trim();
+            const tipeLabel = currentSchoolAdmin.is_free ? 'Free User' : 'Premium';
+            const jmlRombel = (currentSchoolAdmin.max_rombel !== undefined && currentSchoolAdmin.max_rombel !== null)
+                ? String(currentSchoolAdmin.max_rombel)
+                : '-';
+            const fullSummary = `${schoolName} ; ${tipeLabel} ; ${jmlRombel}`;
+
+            summaryEl.title = fullSummary;
+            summaryEl.textContent = fullSummary;
+
+            // Khusus tampilan HP: jika teks lengkap tidak muat 1 baris, otomatis tampilkan nama sekolah saja
+            if (window.innerWidth <= 768 && summaryEl.clientWidth > 0) {
+                if (summaryEl.scrollWidth > summaryEl.clientWidth + 1) {
+                    summaryEl.textContent = schoolName;
+                }
+            }
+        }
+
+        window.addEventListener('resize', updateMobileFooterSummary);
+        window.addEventListener('orientationchange', () => setTimeout(updateMobileFooterSummary, 120));
+
         function setFooterMode(mode, titleText = '') {
             activeSubpageSection = mode;
             const homeWrap = document.getElementById('footerHomeContent');
@@ -1495,6 +1717,7 @@ input[type="number"] {
             if (mode === 'home') {
                 homeWrap.classList.remove('hidden');
                 subWrap.classList.add('hidden');
+                requestAnimationFrame(updateMobileFooterSummary);
             } else {
                 homeWrap.classList.add('hidden');
                 subWrap.classList.remove('hidden');
