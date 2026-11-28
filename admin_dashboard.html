@@ -749,6 +749,462 @@ input[type="number"] {
             }
         }
 
+        /* ==================== 10. REVISI HEADER SUB-HALAMAN (DESKTOP & HP) ==================== */
+        /* KETERANGAN: Aturan tampilan judul header (Utama vs Sub-Halaman) dan tombol Kembali di sisi kiri */
+        .title-subpage-only,
+        .btn-save-icon,
+        .btn-del-icon,
+        .lbl-mobile {
+            display: none;
+        }
+        .header-left-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-shrink: 0;
+        }
+        .btn-header-back {
+            width: auto;
+            height: 38px;
+            padding: 0 14px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.88rem;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .btn-header-back:hover {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            filter: brightness(1.05);
+        }
+
+        /* KETERANGAN: Mode Sub-Halaman di Header (Kembali kiri | "Dashboard Admin" tengah | Logout kanan) */
+        .dashboard-header.is-subpage {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+        }
+        .dashboard-header.is-subpage .header-left-actions {
+            justify-self: start;
+        }
+        .dashboard-header.is-subpage .header-title-wrap {
+            justify-self: center;
+            text-align: center;
+            min-width: 0;
+        }
+        .dashboard-header.is-subpage .header-right-actions {
+            justify-self: end;
+            justify-content: flex-end;
+            flex-wrap: nowrap;
+        }
+        .dashboard-header.is-subpage .title-desktop,
+        .dashboard-header.is-subpage .title-mobile,
+        .dashboard-header.is-subpage .header-subtitle {
+            display: none !important;
+        }
+        .dashboard-header.is-subpage .title-subpage-only {
+            display: inline !important;
+        }
+        @media (max-width: 960px) {
+            .dashboard-header.is-subpage #activePeriodeBadge {
+                display: none !important;
+            }
+        }
+
+        /* KETERANGAN: Struktur Grid Form Rombel, Mapel, dan Guru (Desktop tetap identik dengan desain awal) */
+        .rombel-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 10px;
+            row-gap: 14px;
+            margin-bottom: 14px;
+            align-items: end;
+        }
+        .rombel-field-nama { grid-column: 1 / -1; margin-bottom: 0; }
+        .rombel-field-tingkat { margin-bottom: 0; }
+        .rombel-field-submit .btn-simpan-responsive {
+            width: 100%;
+            height: 40px;
+            padding: 0 10px;
+            font-size: 0.85rem;
+        }
+
+        .mapel-form-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+            column-gap: 12px;
+            row-gap: 14px;
+            margin-bottom: 8px;
+        }
+        .mapel-field-nama { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+        .mapel-field-kode { grid-column: 2; grid-row: 1; margin-bottom: 0; }
+        .mapel-field-mapping { grid-column: 1 / -1; grid-row: 2; margin-bottom: 0; }
+        .mapel-field-submit { grid-column: 1 / -1; grid-row: 3; }
+
+        .guru-form-top-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+            column-gap: 12px;
+            row-gap: 14px;
+            margin-bottom: 14px;
+        }
+        .guru-field-nama { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+        .guru-field-kode { grid-column: 2; grid-row: 1; margin-bottom: 0; }
+        .guru-field-mapel { grid-column: 1 / -1; grid-row: 2; margin-bottom: 0; }
+
+        /* ==================== 11. REVISI KHUSUS TAMPILAN HP (MOBILE VIEW <= 768px) ==================== */
+        @media (max-width: 768px) {
+            /* Header Sub-Halaman pada HP: Kembali (kiri) | Dashboard Admin (tengah) | Logout (kanan) */
+            .dashboard-header.is-subpage {
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                padding: 9px 10px;
+                gap: 8px;
+            }
+            .btn-header-back {
+                height: 34px;
+                padding: 0 10px;
+                font-size: 0.8rem;
+                border-radius: 8px;
+            }
+            .dashboard-header.is-subpage h2 {
+                font-size: 1rem;
+            }
+
+            /* HALAMAN UTAMA (HP): Panel 3 Tombol + Judul Master Data Administrasi rata tengah & STICKY sampai Variabel Global */
+            .home-left-col {
+                display: contents !important;
+            }
+            .layout-75-25 {
+                gap: 12px;
+            }
+            .master-admin-card {
+                position: sticky !important;
+                top: var(--mobile-sticky-top, 64px);
+                z-index: 880;
+                padding: 10px 12px !important;
+                margin-bottom: 0 !important;
+                backdrop-filter: blur(12px);
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+            }
+            .master-admin-card .section-heading-bright {
+                text-align: center !important;
+                font-size: 0.96rem;
+                margin-bottom: 8px !important;
+                padding-bottom: 6px !important;
+            }
+            .matrix-card {
+                margin-bottom: 0 !important;
+            }
+
+            /* HALAMAN UTAMA (HP): Persempit padding vertikal Variabel Global agar ringkas */
+            #varGlobalPanel {
+                padding: 12px 14px !important;
+            }
+            #varGlobalPanel .section-heading-bright {
+                font-size: 1rem !important;
+                margin-bottom: 8px !important;
+            }
+            #varGlobalPanel .grid-var-global {
+                gap: 4px !important;
+                padding: 6px 0 !important;
+            }
+            #varGlobalPanel .var-label {
+                font-size: 0.8rem;
+            }
+            #varGlobalPanel .var-input-group {
+                gap: 6px;
+            }
+            #varGlobalPanel .var-input-group span {
+                font-size: 0.72rem !important;
+                margin-bottom: 2px !important;
+            }
+            #varGlobalPanel .var-input-group input,
+            #varGlobalPanel select {
+                height: 32px !important;
+                font-size: 0.82rem !important;
+                padding: 2px 6px !important;
+            }
+            #btnSimpanVarGlobal {
+                margin-top: 10px !important;
+                height: 36px;
+                font-size: 0.86rem;
+            }
+
+            /* SEMBUNYIKAN KOTAK INFO REKAP (Rombel/Murid, Total Mapel, Total Guru) KHUSUS TAMPILAN HP */
+            .rekap-info-box-mobile-hide {
+                display: none !important;
+            }
+
+            /* HALAMAN ROMBEL & MURID (HP): Form Tambah 1 baris rapi & proporsional */
+            #rombelSection .card {
+                padding: 12px 12px !important;
+            }
+            .rombel-form-grid {
+                grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.05fr) auto;
+                column-gap: 6px;
+                row-gap: 8px;
+                margin-bottom: 10px;
+                align-items: end;
+            }
+            .rombel-field-nama { grid-column: auto; }
+            .rombel-form-grid label {
+                font-size: 0.73rem;
+                margin-bottom: 3px;
+            }
+            .rombel-form-grid input,
+            .rombel-form-grid select {
+                height: 36px;
+                font-size: 0.82rem;
+                padding: 4px 8px;
+            }
+            .rombel-form-grid select {
+                padding-right: 22px;
+                background-position: right 6px center;
+            }
+            .rombel-field-submit .btn-simpan-responsive {
+                width: auto;
+                min-width: 66px;
+                height: 36px;
+                padding: 0 10px;
+                font-size: 0.82rem;
+            }
+
+            /* HALAMAN ROMBEL & MURID (HP): Persempit padding vertikal tabel Rombel & Murid */
+            #rombelSection table th,
+            #rombelSection table td {
+                padding: 4px 6px !important;
+                font-size: 0.8rem;
+                line-height: 1.25;
+            }
+            #rombelSection table td button.btn-sm {
+                height: 24px !important;
+                padding: 0 6px !important;
+                font-size: 0.72rem !important;
+            }
+
+            /* HALAMAN MASTER MAPEL (HP): Form Tambah Mapel 1 baris (Nama, Kode, Simpan di kanan Kode) */
+            #mapelSection .card {
+                padding: 12px 12px !important;
+            }
+            .mapel-form-grid {
+                grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr) auto;
+                column-gap: 6px;
+                row-gap: 10px;
+                align-items: end;
+            }
+            .mapel-field-nama { grid-column: 1; grid-row: 1; }
+            .mapel-field-kode { grid-column: 2; grid-row: 1; }
+            .mapel-field-submit { grid-column: 3; grid-row: 1; }
+            .mapel-field-mapping { grid-column: 1 / -1; grid-row: 2; }
+            .mapel-form-grid label {
+                font-size: 0.73rem;
+                margin-bottom: 3px;
+            }
+            .mapel-form-grid input {
+                height: 36px;
+                font-size: 0.82rem;
+                padding: 4px 8px;
+            }
+            .mapel-field-submit .btn-simpan-responsive {
+                width: auto;
+                min-width: 66px;
+                height: 36px;
+                padding: 0 10px;
+                font-size: 0.82rem;
+            }
+
+            /* HALAMAN MASTER MAPEL (HP): Persempit padding vertikal tabel & Sticky Kolom Mata Pelajaran saja */
+            .mapel-data-table {
+                border-collapse: separate;
+                border-spacing: 0;
+            }
+            .mapel-data-table th,
+            .mapel-data-table td {
+                padding: 4px 6px !important;
+                font-size: 0.8rem;
+                line-height: 1.25;
+            }
+            .mapel-data-table td button.btn-sm {
+                height: 24px !important;
+                padding: 0 6px !important;
+                font-size: 0.72rem !important;
+            }
+            .mapel-data-table th:nth-child(4),
+            .mapel-data-table td:nth-child(4) {
+                position: sticky;
+                left: 0;
+                z-index: 4;
+                min-width: 135px;
+                max-width: 195px;
+                white-space: normal;
+                word-break: break-word;
+                box-shadow: 3px 0 6px rgba(0, 0, 0, 0.2);
+            }
+            .mapel-data-table th:nth-child(4) {
+                z-index: 6;
+                background-color: #1e293b;
+            }
+            [data-theme="light"] .mapel-data-table th:nth-child(4) {
+                background-color: #f1f5f9;
+            }
+            .mapel-data-table tbody tr td:nth-child(4) {
+                background-color: #1e293b;
+            }
+            .mapel-data-table tbody tr:nth-child(even) td:nth-child(4) {
+                background-color: #172033;
+            }
+            .mapel-data-table tbody tr.selected-row td:nth-child(4) {
+                background-color: var(--row-selected);
+            }
+            [data-theme="light"] .mapel-data-table tbody tr td:nth-child(4) {
+                background-color: #ffffff;
+            }
+            [data-theme="light"] .mapel-data-table tbody tr:nth-child(even) td:nth-child(4) {
+                background-color: #f8fafc;
+            }
+            [data-theme="light"] .mapel-data-table tbody tr.selected-row td:nth-child(4) {
+                background-color: var(--row-selected);
+            }
+
+            /* HALAMAN DATA GURU (HP): Form Tambah Guru 1 baris (Nama Guru, Kode Guru, Pilih Mapel) */
+            #guruSection .card {
+                padding: 12px 12px !important;
+            }
+            .guru-form-top-grid {
+                grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.72fr) minmax(0, 1.25fr);
+                column-gap: 6px;
+                row-gap: 8px;
+                margin-bottom: 10px;
+                align-items: end;
+            }
+            .guru-field-nama { grid-column: 1; grid-row: 1; }
+            .guru-field-kode { grid-column: 2; grid-row: 1; }
+            .guru-field-mapel { grid-column: 3; grid-row: 1; }
+            .guru-form-top-grid label {
+                font-size: 0.72rem;
+                margin-bottom: 3px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .guru-form-top-grid input,
+            .guru-form-top-grid select {
+                height: 36px;
+                font-size: 0.8rem;
+                padding: 4px 7px;
+            }
+            .guru-form-top-grid select {
+                padding-right: 22px;
+                background-position: right 5px center;
+            }
+            .lbl-desktop { display: none; }
+            .lbl-mobile { display: inline; }
+
+            /* HALAMAN DATA GURU (HP): Persempit padding vertikal tabel Daftar Guru */
+            #guruSection table th,
+            #guruSection table td {
+                padding: 4px 6px !important;
+                font-size: 0.8rem;
+                line-height: 1.25;
+            }
+            #guruSection table td button.btn-sm {
+                height: 24px !important;
+                padding: 0 6px !important;
+                font-size: 0.72rem !important;
+            }
+
+            /* ACTION BAR MAPEL & GURU (HP): Sembunyikan Pilih Semua/Invert/Batal, jadikan 1 baris rapi */
+            .btn-bulk-select-mobile-hide {
+                display: none !important;
+            }
+            .action-bar-compact-mobile {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                gap: 6px !important;
+                padding: 7px 8px !important;
+            }
+            .action-bar-compact-mobile .action-group {
+                display: contents !important;
+            }
+            .action-bar-compact-mobile input[type="text"] {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                width: auto !important;
+                height: 34px !important;
+                font-size: 0.8rem !important;
+                padding: 4px 8px !important;
+            }
+            .action-bar-compact-mobile .btn-bulk-delete-responsive {
+                flex: 0 0 auto !important;
+                height: 34px !important;
+                padding: 0 10px !important;
+                font-size: 0.78rem !important;
+                width: auto !important;
+            }
+            .action-bar-compact-mobile select {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                height: 34px !important;
+                font-size: 0.78rem !important;
+                padding: 0 22px 0 8px !important;
+                background-position: right 5px center;
+            }
+        }
+
+        /* KETERANGAN: Layar HP Sempit (<= 520px) — Tombol Simpan & Hapus Terpilih otomatis berubah menjadi ikon agar tidak tumpang tindih */
+        @media (max-width: 520px) {
+            .rombel-field-submit .btn-simpan-responsive,
+            .mapel-field-submit .btn-simpan-responsive {
+                width: 38px !important;
+                min-width: 38px !important;
+                padding: 0 !important;
+                font-size: 1.05rem !important;
+            }
+            .rombel-field-submit .btn-simpan-responsive .btn-save-icon,
+            .mapel-field-submit .btn-simpan-responsive .btn-save-icon {
+                display: inline !important;
+            }
+            .rombel-field-submit .btn-simpan-responsive .btn-save-text,
+            .mapel-field-submit .btn-simpan-responsive .btn-save-text {
+                display: none !important;
+            }
+
+            .action-bar-compact-mobile .btn-bulk-delete-responsive {
+                min-width: 36px !important;
+                padding: 0 8px !important;
+                gap: 2px;
+            }
+            .action-bar-compact-mobile .btn-bulk-delete-responsive .btn-del-icon {
+                display: inline !important;
+                font-size: 0.95rem;
+            }
+            .action-bar-compact-mobile .btn-bulk-delete-responsive .btn-del-text {
+                display: none !important;
+            }
+            .action-bar-compact-mobile .btn-bulk-delete-responsive .btn-del-count {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* KETERANGAN: Layar HP Sangat Sempit (<= 360px) — Ringkas tombol Kembali di header agar judul tengah selalu lega */
+        @media (max-width: 360px) {
+            .btn-header-back {
+                padding: 0 8px;
+                min-width: 34px;
+            }
+            .btn-header-back .back-text {
+                display: none;
+            }
+        }
+
     </style>
 </head>
 <body class="dashboard-mode">
@@ -1004,9 +1460,15 @@ input[type="number"] {
         </div>
 
         <!-- ==================== HEADER DASHBOARD ==================== -->
-        <div class="dashboard-header">
+        <div class="dashboard-header" id="dashboardHeader">
+            <!-- KETERANGAN: Tombol Kembali sisi kiri header (aktif saat membuka Sub-Halaman Rombel, Mapel, atau Guru) -->
+            <div class="header-left-actions hidden" id="headerLeftBackWrap">
+                <button type="button" class="btn-header-back" id="btnHeaderBack" onclick="handleFooterBack()" title="Kembali ke Dashboard Utama" aria-label="Kembali ke Dashboard Utama">
+                    <span class="back-icon">⬅️</span><span class="back-text"> Kembali</span>
+                </button>
+            </div>
             <div class="header-title-wrap">
-                <h2 id="adminSchoolNameTitle"><span class="title-desktop">Dashboard Admin Sekolah</span><span class="title-mobile">Admin Sekolah</span></h2>
+                <h2 id="adminSchoolNameTitle"><span class="title-desktop">Dashboard Admin Sekolah</span><span class="title-mobile">Admin Sekolah</span><span class="title-subpage-only">Dashboard Admin</span></h2>
                 <p class="header-subtitle">Panel Pengelolaan Administrasi & Akademik</p>
             </div>
             <!-- KETERANGAN: Indikator Periode Tahun Ajaran & Semester Aktif + Tombol Logout -->
@@ -1075,17 +1537,19 @@ input[type="number"] {
                             <span id="sisaKuotaBadge" class="badge badge-premium" style="font-size: 0.85rem; padding: 4px 8px;">Sisa: -</span>
                         </div>
                         
-                        <div class="form-group">
-                            <label>Nama Rombel:</label>
-                            <input type="text" id="newRombelName" placeholder="X IPA 1" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase(); autoDetectTingkat(this.value, 'newRombelTingkat')">
-                        </div>
-                        
-                        <div style="display: flex; gap: 10px; margin-bottom: 14px; align-items: flex-end;">
-                            <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                        <!-- KETERANGAN: Grid Form Tambah Rombel (1 baris proporsional pada HP; tombol Simpan menjadi ikon saat sempit) -->
+                        <div class="rombel-form-grid">
+                            <div class="form-group rombel-field-nama">
+                                <label>Nama Rombel:</label>
+                                <input type="text" id="newRombelName" placeholder="X IPA 1" maxlength="8" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase(); autoDetectTingkat(this.value, 'newRombelTingkat')">
+                            </div>
+                            <div class="form-group rombel-field-tingkat">
                                 <label>Tingkat:</label>
                                 <select id="newRombelTingkat"></select>
                             </div>
-                            <button class="btn-success" id="btnSimpanRombel" onclick="simpanRombel()" style="flex: 1; height: 40px; padding: 0 10px; font-size: 0.85rem;">Simpan</button>
+                            <div class="rombel-field-submit">
+                                <button class="btn-success btn-simpan-responsive" id="btnSimpanRombel" onclick="simpanRombel()" title="Simpan Rombel" aria-label="Simpan Rombel"><span class="btn-save-icon">💾</span><span class="btn-save-text">Simpan</span></button>
+                            </div>
                         </div>
                         <div id="rombelFormStatus" class="message"></div>
                         
@@ -1111,7 +1575,8 @@ input[type="number"] {
                             <button class="btn-outline" onclick="refreshRombelAndMurid()" style="font-size: 0.85rem;">🔄 Refresh Data</button>
                         </div>
                         
-                        <div style="margin-top: 15px; padding: 12px; background: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 8px;">
+                        <!-- KETERANGAN: Kotak rekap jumlah Rombel & Murid (disembunyikan pada tampilan HP) -->
+                        <div class="rekap-info-box-mobile-hide" style="margin-top: 15px; padding: 12px; background: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 8px;">
                             <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                                 <span style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Rombel</span>
                                 <strong style="color: var(--text-dark); font-size: 0.95rem;" id="rekapJmlRombel">-</strong>
@@ -1218,23 +1683,22 @@ input[type="number"] {
                             <h4 style="margin: 0; color: var(--text-dark);">➕ Tambah Guru Baru</h4>
                         </div>
                         
-                        <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;">
-                            <div class="form-group" style="flex: 7; margin-bottom: 0;">
+                        <!-- KETERANGAN: Grid Form Guru (Desktop 2 baris, Mobile 1 baris rapi: Nama Guru, Kode Guru, Pilih Mapel) -->
+                        <div class="guru-form-top-grid">
+                            <div class="form-group guru-field-nama">
                                 <label>Nama Guru:</label>
                                 <input type="text" id="newGuruName" placeholder="Contoh: Abdul Munir" oninput="autoDetectKodeGuru(this.value, 'newGuruKode')">
                             </div>
-                            <div class="form-group" style="flex: 3; margin-bottom: 0;">
+                            <div class="form-group guru-field-kode">
                                 <label>Kode Guru:</label>
                                 <input type="text" id="newGuruKode" placeholder="AMR" maxlength="4" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase();">
                             </div>
-                        </div>
-
-                        <!-- Dropdown Mapel & Checkbox Rombel untuk Guru -->
-                        <div class="form-group" style="margin-bottom: 14px;">
-                            <label>Pilih Mata Pelajaran:</label>
-                            <select id="newGuruMapel" onchange="renderGuruRombelMapping('newGuru')">
-                                <option value="">-- Pilih Mapel --</option>
-                            </select>
+                            <div class="form-group guru-field-mapel">
+                                <label><span class="lbl-desktop">Pilih Mata Pelajaran:</span><span class="lbl-mobile">Pilih Mapel:</span></label>
+                                <select id="newGuruMapel" onchange="renderGuruRombelMapping('newGuru')">
+                                    <option value="">-- Pilih Mapel --</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="form-group" style="margin-bottom: 20px;">
                             <label>Pilih Rombel yang Diajar:</label>
@@ -1256,7 +1720,8 @@ input[type="number"] {
                             <button class="btn-outline" onclick="loadGurus()" style="font-size: 0.8rem; padding: 0 8px;">🔄 Refresh</button>
                         </div>
                         
-                        <div style="margin-top: 15px; padding: 12px; background: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 8px;">
+                        <!-- KETERANGAN: Kotak rekap Total Guru Terdaftar (disembunyikan pada tampilan HP) -->
+                        <div class="rekap-info-box-mobile-hide" style="margin-top: 15px; padding: 12px; background: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 8px;">
                             <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                                 <span style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Total Guru Terdaftar</span>
                                 <strong style="color: var(--text-dark); font-size: 0.95rem;" id="rekapJmlGuru">- orang</strong>
@@ -1273,13 +1738,14 @@ input[type="number"] {
                             <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;" id="guruCountInfo">Memuat data...</p>
                         </div>
 
-                        <div class="action-bar" style="justify-content: space-between; align-items: stretch;">
+                        <!-- KETERANGAN: Action Bar Daftar Guru (HP: 1 baris rapi pencarian, Hapus/ikon 🗑️, dan paging) -->
+                        <div class="action-bar action-bar-compact-mobile" style="justify-content: space-between; align-items: stretch;">
                             <div class="action-group">
                                 <input type="text" id="searchGuruInput" placeholder="🔍 Cari guru atau kode..." style="width: 170px; height: 35px; font-size: 0.85rem;" oninput="handleSearchGuru(event)">
-                                <button class="btn-outline btn-sm" onclick="selectAllGuru()">Pilih Semua</button>
-                                <button class="btn-outline btn-sm" onclick="invertSelectionGuru()">Invert</button>
-                                <button class="btn-outline btn-sm" onclick="deselectAllGuru()">Batal</button>
-                                <button class="btn-danger btn-sm" id="btnBulkDeleteGuru" onclick="triggerBulkDeleteGuru()" disabled>Hapus Terpilih</button>
+                                <button class="btn-outline btn-sm btn-bulk-select-mobile-hide" onclick="selectAllGuru()">Pilih Semua</button>
+                                <button class="btn-outline btn-sm btn-bulk-select-mobile-hide" onclick="invertSelectionGuru()">Invert</button>
+                                <button class="btn-outline btn-sm btn-bulk-select-mobile-hide" onclick="deselectAllGuru()">Batal</button>
+                                <button class="btn-danger btn-sm btn-bulk-delete-responsive" id="btnBulkDeleteGuru" onclick="triggerBulkDeleteGuru()" disabled title="Hapus Guru Terpilih" aria-label="Hapus Guru Terpilih"><span class="btn-del-icon">🗑️</span><span class="btn-del-text">Hapus Terpilih</span><span class="btn-del-count"></span></button>
                             </div>
                             <div class="action-group">
                                 <select id="pagingSizeGuruSelect" onchange="handleChangeItemsPerPageGuru(event)" style="height: 35px; font-size: 0.85rem; padding-left: 10px; width: auto; padding-right: 25px;">
@@ -1323,25 +1789,26 @@ input[type="number"] {
                             <h4 style="margin: 0; color: var(--text-dark);">➕ Tambah Mapel Baru</h4>
                         </div>
                         
-                        <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;">
-                            <div class="form-group" style="flex: 7; margin-bottom: 0;">
+                        <!-- KETERANGAN: Grid Form Mapel (HP: Nama Mapel, Kode Mapel, dan tombol Simpan/💾 sejajar 1 baris) -->
+                        <div class="mapel-form-grid">
+                            <div class="form-group mapel-field-nama">
                                 <label>Nama Mapel:</label>
                                 <input type="text" id="newMapelName" placeholder="Contoh: Matematika" oninput="autoDetectKodeGuru(this.value, 'newMapelKode')">
                             </div>
-                            <div class="form-group" style="flex: 3; margin-bottom: 0;">
+                            <div class="form-group mapel-field-kode">
                                 <label>Kode Mapel:</label>
                                 <input type="text" id="newMapelKode" placeholder="MAT" maxlength="5" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase();">
                             </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Pemetaan Rombel (Mapping):</label>
-                            <div id="newMapelMappingContainer" style="max-height: 250px; overflow-y: auto; padding-right: 5px; border: 1px dashed var(--border-color); padding: 10px; border-radius: 8px;">
-                                <span style="color:var(--text-muted); font-size:0.85rem;">Memuat data rombel...</span>
+                            <div class="form-group mapel-field-mapping">
+                                <label>Pemetaan Rombel (Mapping):</label>
+                                <div id="newMapelMappingContainer" style="max-height: 250px; overflow-y: auto; padding-right: 5px; border: 1px dashed var(--border-color); padding: 10px; border-radius: 8px;">
+                                    <span style="color:var(--text-muted); font-size:0.85rem;">Memuat data rombel...</span>
+                                </div>
+                            </div>
+                            <div class="mapel-field-submit">
+                                <button class="btn-success btn-simpan-responsive" id="btnSimpanMapel" onclick="simpanMapel()" title="Simpan Mapel" aria-label="Simpan Mapel"><span class="btn-save-icon">💾</span><span class="btn-save-text">Simpan Mapel</span></button>
                             </div>
                         </div>
-
-                        <button class="btn-success" id="btnSimpanMapel" onclick="simpanMapel()" style="margin-bottom: 8px;">Simpan Mapel</button>
                         <div id="mapelFormStatus" class="message"></div>
                         
                         <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
@@ -1354,7 +1821,8 @@ input[type="number"] {
                             <button class="btn-outline" onclick="loadMapels()" style="font-size: 0.8rem; padding: 0 8px;">🔄 Refresh</button>
                         </div>
                         
-                        <div style="margin-top: 15px; padding: 12px; background: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 8px;">
+                        <!-- KETERANGAN: Kotak rekap Total Mapel (disembunyikan pada tampilan HP) -->
+                        <div class="rekap-info-box-mobile-hide" style="margin-top: 15px; padding: 12px; background: var(--input-bg); border: 1px dashed var(--border-color); border-radius: 8px;">
                             <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
                                 <span style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Total Mapel</span>
                                 <strong style="color: var(--text-dark); font-size: 0.95rem;" id="rekapJmlMapel">- mapel</strong>
@@ -1370,13 +1838,14 @@ input[type="number"] {
                             <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;" id="mapelCountInfo">Memuat data...</p>
                         </div>
 
-                        <div class="action-bar" style="justify-content: space-between; align-items: stretch;">
+                        <!-- KETERANGAN: Action Bar Daftar Mapel (HP: 1 baris rapi pencarian, Hapus/ikon 🗑️, dan paging) -->
+                        <div class="action-bar action-bar-compact-mobile" style="justify-content: space-between; align-items: stretch;">
                             <div class="action-group">
                                 <input type="text" id="searchMapelInput" placeholder="🔍 Cari mapel atau kode..." style="width: 170px; height: 35px; font-size: 0.85rem;" oninput="handleSearchMapel(event)">
-                                <button class="btn-outline btn-sm" onclick="selectAllMapel()">Pilih Semua</button>
-                                <button class="btn-outline btn-sm" onclick="invertSelectionMapel()">Invert</button>
-                                <button class="btn-outline btn-sm" onclick="deselectAllMapel()">Batal</button>
-                                <button class="btn-danger btn-sm" id="btnBulkDeleteMapel" onclick="triggerBulkDeleteMapel()" disabled>Hapus Terpilih</button>
+                                <button class="btn-outline btn-sm btn-bulk-select-mobile-hide" onclick="selectAllMapel()">Pilih Semua</button>
+                                <button class="btn-outline btn-sm btn-bulk-select-mobile-hide" onclick="invertSelectionMapel()">Invert</button>
+                                <button class="btn-outline btn-sm btn-bulk-select-mobile-hide" onclick="deselectAllMapel()">Batal</button>
+                                <button class="btn-danger btn-sm btn-bulk-delete-responsive" id="btnBulkDeleteMapel" onclick="triggerBulkDeleteMapel()" disabled title="Hapus Mapel Terpilih" aria-label="Hapus Mapel Terpilih"><span class="btn-del-icon">🗑️</span><span class="btn-del-text">Hapus Terpilih</span><span class="btn-del-count"></span></button>
                             </div>
                             <div class="action-group">
                                 <select id="pagingSizeMapelSelect" onchange="handleChangeItemsPerPageMapel(event)" style="height: 35px; font-size: 0.85rem; padding-left: 10px; width: auto; padding-right: 25px;">
@@ -1388,7 +1857,7 @@ input[type="number"] {
                         </div>
 
                         <div class="table-responsive">
-                            <table>
+                            <table class="mapel-data-table">
                                 <thead>
                                     <tr>
                                         <th style="width: 38px; text-align: center;">
@@ -1436,10 +1905,9 @@ input[type="number"] {
                 </button>
             </div>
 
-            <!-- Konten Footer Sub-Halaman (Rombel & Murid, Mapel, Guru): Judul Halaman & Tombol Kembali di Ujung Kanan -->
+            <!-- Konten Footer Sub-Halaman (Rombel & Murid, Mapel, Guru): Tombol Kembali dipindah ke Header Atas -->
             <div id="footerSubpageContent" class="footer-subpage-wrap hidden">
                 <h3 id="footerSubpageTitle" class="footer-subpage-title">Manajemen Data</h3>
-                <button type="button" class="btn-back btn-back-footer" onclick="handleFooterBack()">⬅️ Kembali</button>
             </div>
         </div>
     </footer>
@@ -1646,7 +2114,7 @@ input[type="number"] {
                 else btnTraktir.classList.add('hidden');
             }
             setFooterMode('home');
-            updateMobileFooterSummary();
+            updateMobileFooterSummary(); syncMobileStickyOffset();
             requestAnimationFrame(updateMobileFooterSummary);
             loadDashboardData();
         }
@@ -1704,24 +2172,91 @@ input[type="number"] {
             }
         }
 
-        window.addEventListener('resize', updateMobileFooterSummary);
-        window.addEventListener('orientationchange', () => setTimeout(updateMobileFooterSummary, 120));
+        // KETERANGAN: Sinkronisasi posisi sticky panel 3 tombol Master Data tepat di bawah header saat tampilan HP
+        function syncMobileStickyOffset() {
+            const headerEl = document.getElementById('dashboardHeader');
+            if (!headerEl) return;
+            const rect = headerEl.getBoundingClientRect();
+            const topGap = window.innerWidth <= 768 ? 12 : 16;
+            const stickyTop = Math.ceil(rect.height + topGap);
+            document.documentElement.style.setProperty('--mobile-sticky-top', `${stickyTop}px`);
+        }
 
-        function setFooterMode(mode, titleText = '') {
+        // KETERANGAN: Helper untuk memperbarui teks & ikon tombol Simpan responsif tanpa menghapus span ikon mobile
+        function setResponsiveSaveButton(btnEl, textLabel, iconChar = '💾') {
+            if (!btnEl) return;
+            const iconSpan = btnEl.querySelector('.btn-save-icon');
+            const textSpan = btnEl.querySelector('.btn-save-text');
+            if (iconSpan && textSpan) {
+                iconSpan.textContent = iconChar;
+                textSpan.textContent = textLabel;
+            } else {
+                btnEl.innerText = textLabel;
+            }
+        }
+
+        // KETERANGAN: Helper untuk memperbarui tombol Hapus Terpilih responsif (teks penuh di Desktop, ikon 🗑️ di HP sempit)
+        function setResponsiveBulkDeleteButton(btnEl, selectedCount) {
+            if (!btnEl) return;
+            const textSpan = btnEl.querySelector('.btn-del-text');
+            const countSpan = btnEl.querySelector('.btn-del-count');
+            if (selectedCount > 0) {
+                btnEl.disabled = false;
+                if (textSpan && countSpan) {
+                    textSpan.textContent = `Hapus (${selectedCount})`;
+                    countSpan.textContent = `(${selectedCount})`;
+                } else {
+                    btnEl.innerText = `Hapus (${selectedCount})`;
+                }
+            } else {
+                btnEl.disabled = true;
+                if (textSpan && countSpan) {
+                    textSpan.textContent = 'Hapus Terpilih';
+                    countSpan.textContent = '';
+                } else {
+                    btnEl.innerText = 'Hapus Terpilih';
+                }
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            updateMobileFooterSummary();
+            syncMobileStickyOffset();
+        });
+        window.addEventListener('orientationchange', () => setTimeout(() => {
+            updateMobileFooterSummary();
+            syncMobileStickyOffset();
+        }, 120));
+
+        // KETERANGAN: Atur mode Header & Footer saat berpindah antara Halaman Utama dan Sub-Halaman (Rombel/Mapel/Guru)
+        function setFooterMode(mode, desktopTitle = '', mobileTitle = '') {
             activeSubpageSection = mode;
+            const headerEl = document.getElementById('dashboardHeader');
+            const backWrap = document.getElementById('headerLeftBackWrap');
             const homeWrap = document.getElementById('footerHomeContent');
             const subWrap = document.getElementById('footerSubpageContent');
             const titleEl = document.getElementById('footerSubpageTitle');
             if (!homeWrap || !subWrap) return;
 
             if (mode === 'home') {
+                if (headerEl) headerEl.classList.remove('is-subpage');
+                if (backWrap) backWrap.classList.add('hidden');
                 homeWrap.classList.remove('hidden');
                 subWrap.classList.add('hidden');
-                requestAnimationFrame(updateMobileFooterSummary);
+                requestAnimationFrame(() => {
+                    updateMobileFooterSummary();
+                    syncMobileStickyOffset();
+                });
             } else {
+                if (headerEl) headerEl.classList.add('is-subpage');
+                if (backWrap) backWrap.classList.remove('hidden');
                 homeWrap.classList.add('hidden');
                 subWrap.classList.remove('hidden');
-                if (titleEl) titleEl.innerText = titleText;
+                if (titleEl) {
+                    const shortTitle = mobileTitle || desktopTitle;
+                    titleEl.innerHTML = `<span class="title-desktop">${desktopTitle}</span><span class="title-mobile">${shortTitle}</span>`;
+                }
+                requestAnimationFrame(syncMobileStickyOffset);
             }
         }
 
@@ -1924,7 +2459,7 @@ input[type="number"] {
                     </div>
                 </div>
                 <div class="grid-var-global">
-                    <div class="var-label">KKM / KKTP<br><small style="font-size:0.7rem; font-weight:normal;"></div>
+                    <div class="var-label">KKM / KKTP</div>
                     <div class="var-input-group">`;
             
             if (isSD) {
@@ -1972,7 +2507,7 @@ input[type="number"] {
                     </div>
                 </div>
                 <div class="grid-var-global">
-                    <div class="var-label">Bobot Nilai<br><small style="font-size:0.7rem; font-weight:normal;"></div>
+                    <div class="var-label">Bobot Nilai</div>
                     <div class="var-input-group">
                         <div style="display:flex; flex-direction:column; align-items:center;">
                             <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted); text-align:center; margin-bottom:4px; display:block; width:100%;">Nilai UH</span>
@@ -2236,13 +2771,15 @@ input[type="number"] {
             document.getElementById('guruSection').classList.add('hidden');
             document.getElementById('mapelSection').classList.add('hidden');
             document.getElementById('rombelSection').classList.remove('hidden');
-            setFooterMode('rombel', 'Manajemen Data Rombongan Belajar (Rombel) & Murid');
+            setFooterMode('rombel', 'Manajemen Data Rombongan Belajar (Rombel) & Murid', 'Manajemen Rombel & Murid');
             populateTingkatSelect('newRombelTingkat'); populateTingkatSelect('editRombelTingkat');
             searchQueryRombel = ''; document.getElementById('searchRombelInput').value = '';
+            // KETERANGAN: Reset flag inisialisasi filter agar saat halaman dibuka otomatis memilih rombel pertama
+            muridFilterAutoSelected = false;
             resetMuridSearchMode(false);
-            loadMurids();
-            currentPageRombel = 1; selectedRombelIds.clear();
+            currentPageRombel = 1; currentPageMurid = 1; selectedRombelIds.clear();
             loadRombels();
+            loadMurids();
         }
 
         function hideRombelSection() {
@@ -2329,10 +2866,10 @@ input[type="number"] {
             badgeKuota.innerText = `Sisa Kuota: ${Math.max(0, sisaKuota)}`;
             
             if (sisaKuota <= 0) {
-                btnSimpan.disabled = true; btnSimpan.innerText = 'Penuh';
+                btnSimpan.disabled = true; setResponsiveSaveButton(btnSimpan, 'Penuh', '🚫');
                 badgeKuota.style.backgroundColor = 'var(--danger)'; badgeKuota.style.color = '#fff';
             } else {
-                btnSimpan.disabled = false; btnSimpan.innerText = 'Simpan';
+                btnSimpan.disabled = false; setResponsiveSaveButton(btnSimpan, 'Simpan', '💾');
                 badgeKuota.style.backgroundColor = 'var(--success)'; badgeKuota.style.color = '#fff';
             }
         }
@@ -2477,11 +3014,12 @@ input[type="number"] {
             if (!rawName.trim()) { showAutoMessage('rombelFormStatus', 'Nama rombel wajib diisi!', true); return; }
             
             const clean = cleanName(rawName);
+            if (clean.length > 8) { showAutoMessage('rombelFormStatus', 'Nama rombel maksimal 8 karakter!', true); nameInput.classList.add('input-error'); return; }
             if (isDuplicateRombel(clean)) { showAutoMessage('rombelFormStatus', `Rombel "${clean}" sudah ada!`, true); nameInput.classList.add('input-error'); return; }
             nameInput.classList.remove('input-error');
             
             const btnSimpan = document.getElementById('btnSimpanRombel');
-            btnSimpan.disabled = true; btnSimpan.innerText = "Menyimpan...";
+            btnSimpan.disabled = true; setResponsiveSaveButton(btnSimpan, "Menyimpan...", "⏳");
 
             // KETERANGAN: Sisipkan academic_year_id saat simpan rombel baru
             const { data, error } = await supabaseClient.from('rombels').insert([{
@@ -2493,7 +3031,7 @@ input[type="number"] {
 
             if (error) {
                 showAutoMessage('rombelFormStatus', 'Gagal menyimpan: ' + error.message, true);
-                btnSimpan.disabled = false; btnSimpan.innerText = "Simpan Rombel";
+                btnSimpan.disabled = false; setResponsiveSaveButton(btnSimpan, "Simpan", "💾");
             } else {
                 showAutoMessage('rombelFormStatus', '✅ Rombel ditambahkan!', false);
                 nameInput.value = ''; loadRombels(); 
@@ -2730,8 +3268,10 @@ input[type="number"] {
         let sortColMurid = 'full_name';
         let sortAscMurid = true;
         let filterRombelMurid = '';
+        let muridFilterAutoSelected = false;
         let currentPageMurid = 1;
-        let itemsPerPageMurid = 50;
+        // KETERANGAN: Paging mode Show All menggunakan 20 murid per halaman
+        let itemsPerPageMurid = 20;
         let currentPaginatedMurids = [];
         let importDataTemp = [];
 
@@ -2741,17 +3281,35 @@ input[type="number"] {
         function updateMuridFilterDropdown() {
             const select = document.getElementById('filterMuridRombel');
             if(!select) return;
+            const sortedRombels = [...rombels].sort((a,b)=>a.name.localeCompare(b.name));
             let html = '<option value="">Show All</option>';
             html += '<option value="__SEARCH_MURID__">🔍 Cari Murid</option>';
-            [...rombels].sort((a,b)=>a.name.localeCompare(b.name)).forEach(r => {
+            sortedRombels.forEach(r => {
                 html += `<option value="${r.name}">${r.name}</option>`;
             });
             select.innerHTML = html;
+
+            // KETERANGAN: Saat halaman dibuka otomatis pilih rombel pertama; jika belum ada rombel otomatis Show All
+            if (!isMuridSearchMode) {
+                const validNames = new Set(sortedRombels.map(r => r.name));
+                if (!muridFilterAutoSelected) {
+                    filterRombelMurid = sortedRombels.length > 0 ? sortedRombels[0].name : '';
+                    muridFilterAutoSelected = true;
+                } else if (filterRombelMurid && !validNames.has(filterRombelMurid)) {
+                    filterRombelMurid = sortedRombels.length > 0 ? sortedRombels[0].name : '';
+                }
+            }
+
             select.value = isMuridSearchMode ? '__SEARCH_MURID__' : filterRombelMurid;
+            if (!document.getElementById('rombelSection').classList.contains('hidden')) {
+                currentPageMurid = 1;
+                renderMuridTable();
+            }
         }
 
         function handleFilterMuridRombel(e) {
             const val = e.target.value;
+            muridFilterAutoSelected = true;
             if (val === '__SEARCH_MURID__') {
                 isMuridSearchMode = true;
                 filterRombelMurid = '';
@@ -2785,7 +3343,8 @@ input[type="number"] {
         function resetMuridSearchMode(shouldRender = true) {
             isMuridSearchMode = false;
             searchQueryMurid = '';
-            filterRombelMurid = '';
+            const sortedRombels = [...rombels].sort((a,b)=>a.name.localeCompare(b.name));
+            filterRombelMurid = (shouldRender && sortedRombels.length > 0) ? sortedRombels[0].name : '';
             const selectEl = document.getElementById('filterMuridRombel');
             const searchWrap = document.getElementById('searchMuridWrapper');
             const searchInput = document.getElementById('searchMuridInput');
@@ -2793,9 +3352,10 @@ input[type="number"] {
             if (searchWrap) searchWrap.classList.add('hidden');
             if (selectEl) {
                 selectEl.classList.remove('hidden');
-                selectEl.value = '';
+                selectEl.value = filterRombelMurid;
             }
             if (shouldRender) {
+                muridFilterAutoSelected = true;
                 currentPageMurid = 1;
                 renderMuridTable();
             }
@@ -2860,13 +3420,22 @@ input[type="number"] {
                 return 0;
             });
 
+            // KETERANGAN: Mode pilih rombel tertentu menampilkan semua murid tanpa paging; mode Show All memakai paging 20 murid/halaman
+            const isSpecificRombelMode = !isMuridSearchMode && filterRombelMurid !== '';
             const totalItems = filtered.length;
-            const totalPages = Math.ceil(totalItems / itemsPerPageMurid) || 1;
-            if(currentPageMurid > totalPages) currentPageMurid = totalPages;
-            if(currentPageMurid < 1) currentPageMurid = 1;
+            let totalPages = 1;
+            let startIndex = 0;
 
-            const startIndex = (currentPageMurid - 1) * itemsPerPageMurid;
-            currentPaginatedMurids = filtered.slice(startIndex, startIndex + itemsPerPageMurid);
+            if (isSpecificRombelMode) {
+                currentPageMurid = 1;
+                currentPaginatedMurids = filtered;
+            } else {
+                totalPages = Math.ceil(totalItems / itemsPerPageMurid) || 1;
+                if(currentPageMurid > totalPages) currentPageMurid = totalPages;
+                if(currentPageMurid < 1) currentPageMurid = 1;
+                startIndex = (currentPageMurid - 1) * itemsPerPageMurid;
+                currentPaginatedMurids = filtered.slice(startIndex, startIndex + itemsPerPageMurid);
+            }
 
             const tbody = document.getElementById('muridTableBody');
             if (filtered.length === 0) {
@@ -2893,11 +3462,17 @@ input[type="number"] {
             document.getElementById('muridCountInfo').innerHTML = `Total: <strong>${totalItems}</strong> | Pilih: <strong>${selectedMuridIds.size}</strong>`;
             
             const pagContainer = document.getElementById('muridPagination');
-            pagContainer.innerHTML = `
-                <button class="btn-outline btn-sm" onclick="changePageMurid(-1)" ${currentPageMurid === 1 ? 'disabled' : ''} style="width: auto; padding:0 8px;">⬅️</button>
-                <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Hal ${currentPageMurid}/${totalPages}</span>
-                <button class="btn-outline btn-sm" onclick="changePageMurid(1)" ${currentPageMurid === totalPages ? 'disabled' : ''} style="width: auto; padding:0 8px;">➡️</button>
-            `;
+            if (isSpecificRombelMode) {
+                pagContainer.classList.add('hidden');
+                pagContainer.innerHTML = '';
+            } else {
+                pagContainer.classList.remove('hidden');
+                pagContainer.innerHTML = `
+                    <button class="btn-outline btn-sm" onclick="changePageMurid(-1)" ${currentPageMurid === 1 ? 'disabled' : ''} style="width: auto; padding:0 8px;">⬅️</button>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Hal ${currentPageMurid}/${totalPages}</span>
+                    <button class="btn-outline btn-sm" onclick="changePageMurid(1)" ${currentPageMurid === totalPages ? 'disabled' : ''} style="width: auto; padding:0 8px;">➡️</button>
+                `;
+            }
             
             const checkAll = document.getElementById('checkAllMuridPage');
             checkAll.checked = currentPaginatedMurids.length > 0 && currentPaginatedMurids.every(m => selectedMuridIds.has(m.id));
@@ -3315,7 +3890,7 @@ input[type="number"] {
             document.getElementById('rombelSection').classList.add('hidden');
             document.getElementById('mapelSection').classList.add('hidden');
             document.getElementById('guruSection').classList.remove('hidden');
-            setFooterMode('guru', 'Manajemen Data Guru');
+            setFooterMode('guru', 'Manajemen Data Guru', 'Manajemen Data Guru');
             searchQueryGuru = ''; document.getElementById('searchGuruInput').value = '';
             currentPageGuru = 1; selectedGuruIds.clear();
             
@@ -3609,8 +4184,7 @@ input[type="number"] {
 
         function updateGuruActionButtons() {
             const btn = document.getElementById('btnBulkDeleteGuru');
-            if (selectedGuruIds.size > 0) { btn.disabled = false; btn.innerText = `Hapus (${selectedGuruIds.size})`; } 
-            else { btn.disabled = true; btn.innerText = `Hapus Terpilih`; }
+            setResponsiveBulkDeleteButton(btn, selectedGuruIds.size);
         }
         
         function triggerBulkDeleteGuru() {
@@ -3870,7 +4444,7 @@ input[type="number"] {
             document.getElementById('rombelSection').classList.add('hidden');
             document.getElementById('guruSection').classList.add('hidden');
             document.getElementById('mapelSection').classList.remove('hidden');
-            setFooterMode('mapel', 'Manajemen Data Mata Pelajaran (Mapel)');
+            setFooterMode('mapel', 'Manajemen Data Mata Pelajaran (Mapel)', 'Manajemen Data Mapel');
             searchQueryMapel = ''; document.getElementById('searchMapelInput').value = '';
             currentPageMapel = 1; selectedMapelIds.clear();
             
@@ -3975,7 +4549,7 @@ input[type="number"] {
 
             kodeInput.classList.remove('input-error');
             const btnSimpan = document.getElementById('btnSimpanMapel');
-            btnSimpan.disabled = true; btnSimpan.innerText = "Menyimpan...";
+            btnSimpan.disabled = true; setResponsiveSaveButton(btnSimpan, "Menyimpan...", "⏳");
 
             // KETERANGAN: Sisipkan academic_year_id saat simpan mapel baru
             const { error } = await supabaseClient.from('mapels').insert([{ 
@@ -3994,13 +4568,13 @@ input[type="number"] {
 
             if (error) {
                 showAutoMessage('mapelFormStatus', 'Gagal menyimpan: ' + error.message, true);
-                btnSimpan.disabled = false; btnSimpan.innerText = "Simpan Mapel";
+                btnSimpan.disabled = false; setResponsiveSaveButton(btnSimpan, "Simpan Mapel", "💾");
             } else {
                 showAutoMessage('mapelFormStatus', '✅ Mapel ditambahkan!', false);
                 nameInput.value = ''; kodeInput.value = '';
                 renderRombelMappingUI('newMapelMappingContainer', []);
 
-                btnSimpan.disabled = false; btnSimpan.innerText = "Simpan Mapel";
+                btnSimpan.disabled = false; setResponsiveSaveButton(btnSimpan, "Simpan Mapel", "💾");
                 loadMapels(); 
             }
         }
@@ -4212,8 +4786,7 @@ input[type="number"] {
 
         function updateMapelActionButtons() {
             const btn = document.getElementById('btnBulkDeleteMapel');
-            if (selectedMapelIds.size > 0) { btn.disabled = false; btn.innerText = `Hapus (${selectedMapelIds.size})`; } 
-            else { btn.disabled = true; btn.innerText = `Hapus Terpilih`; }
+            setResponsiveBulkDeleteButton(btn, selectedMapelIds.size);
         }
         
         function triggerBulkDeleteMapel() {
