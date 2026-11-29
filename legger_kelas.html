@@ -2,10 +2,11 @@
 <html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Legger Nilai Kelas - Sistem Nilai Pro</title>
-    <!-- LIBRARY SUPABASE, CONFIG, DAN SHEETJS UNTUK EXPORT EXCEL (.XLSX) -->
+    <!-- LIBRARY SUPABASE, CONFIG, EXCELJS (EXPORT SIAP CETAK) & SHEETJS (FALLBACK) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
     <script src="config.js"></script>
 
@@ -17,6 +18,7 @@
             --primary: #3b82f6;
             --primary-hover: #2563eb;
             --success: #10b981;
+            --success-hover: #059669;
             --warning: #f59e0b;
             --danger: #ef4444;
             --bg-body: linear-gradient(135deg, #070b14 0%, #111827 50%, #0f172a 100%);
@@ -43,12 +45,18 @@
             --kkm-text: #34d399;
             --unfinal-text: #fbbf24;
             --sticky-shadow: 3px 0 8px -2px rgba(0, 0, 0, 0.45);
+
+            /* Warna tooltip toast kanan bawah */
+            --tooltip-bg: #0f172a;
+            --tooltip-border: #38bdf8;
+            --tooltip-text: #f8fafc;
         }
 
         [data-theme="light"] {
             --primary: #2563eb;
             --primary-hover: #1d4ed8;
             --success: #059669;
+            --success-hover: #047857;
             --warning: #d97706;
             --danger: #dc2626;
             --bg-body: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #dbeafe 100%);
@@ -75,6 +83,11 @@
             --kkm-text: #059669;
             --unfinal-text: #d97706;
             --sticky-shadow: 3px 0 8px -2px rgba(15, 23, 42, 0.16);
+
+            /* Warna tooltip toast kanan bawah */
+            --tooltip-bg: #1e293b;
+            --tooltip-border: #10b981;
+            --tooltip-text: #ffffff;
         }
 
         * {
@@ -89,7 +102,10 @@
            ===================================================================== */
         html, body {
             height: 100%;
+            height: 100dvh;
+            max-height: 100dvh;
             overflow: hidden;
+            overscroll-behavior: none;
         }
 
         body {
@@ -102,40 +118,66 @@
         }
 
         /* =====================================================================
-           3. HEADER HALAMAN LEGGER (TERKUNCI DI ATAS)
+           3. HEADER HALAMAN LEGGER (TERKUNCI DI ATAS: KIRI BACK, TENGAH JUDUL, KANAN EXPORT)
            ===================================================================== */
         .page-header {
             flex-shrink: 0;
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
             align-items: center;
-            flex-wrap: wrap;
             gap: 12px;
             background: var(--header-bg);
             color: #ffffff;
-            padding: 12px 20px;
+            padding: 12px 18px;
             border-radius: 12px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
             z-index: 40;
         }
 
+        .header-left,
+        .header-right {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-center {
+            text-align: center;
+            min-width: 0;
+            padding: 0 4px;
+        }
+
+        /* Efek menyala pada judul halaman */
+        @keyframes titleGlowPulse {
+            0%, 100% {
+                text-shadow:
+                    0 0 6px rgba(255, 255, 255, 0.75),
+                    0 0 14px rgba(56, 189, 248, 0.8),
+                    0 0 24px rgba(59, 130, 246, 0.55);
+            }
+            50% {
+                text-shadow:
+                    0 0 10px rgba(255, 255, 255, 0.95),
+                    0 0 20px rgba(56, 189, 248, 0.95),
+                    0 0 34px rgba(99, 102, 241, 0.75);
+            }
+        }
+
         .page-header h1 {
-            font-size: 1.2rem;
+            font-size: 1.22rem;
             font-weight: 800;
             line-height: 1.25;
+            color: #ffffff;
+            letter-spacing: 0.2px;
+            animation: titleGlowPulse 2.8s ease-in-out infinite;
         }
 
         .page-header p {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: #cbd5e1;
             margin-top: 3px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
+            line-height: 1.25;
+            font-weight: 500;
         }
 
         button {
@@ -151,6 +193,7 @@
             font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
+            white-space: nowrap;
             transition: filter 0.2s, transform 0.15s, background-color 0.2s;
         }
         button:hover:not(:disabled) {
@@ -161,10 +204,15 @@
             opacity: 0.5;
             cursor: not-allowed;
         }
-        .btn-success { background: var(--success); }
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+        .btn-success {
+            background: var(--success);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+        .btn-icon-svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            display: inline-block;
         }
 
         /* =====================================================================
@@ -188,6 +236,8 @@
             min-height: 0;
             width: 100%;
             overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
             border: 1px solid var(--border-color);
             border-radius: 8px;
             position: relative;
@@ -399,15 +449,14 @@
         }
 
         /* =====================================================================
-           6. FOOTER HALAMAN (TERKUNCI DI BAWAH, PROPORSIONAL & SEBARIS)
+           6. FOOTER HALAMAN (TERKUNCI DI BAWAH, SEBARIS, PROPORSIONAL)
            ===================================================================== */
         .page-footer {
             flex-shrink: 0;
-            display: flex;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px 14px;
+            gap: 10px 14px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 10px;
@@ -416,20 +465,27 @@
             z-index: 40;
         }
 
-        .footer-left {
+        .footer-left,
+        .footer-right {
             display: flex;
             align-items: center;
             flex-shrink: 0;
         }
 
+        .footer-right {
+            justify-content: flex-end;
+        }
+
         .theme-toggle-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             background: var(--surface-soft);
             color: var(--text-main);
             border: 1px solid var(--border-color);
-            padding: 5px 11px;
+            padding: 5px 12px;
+            height: 30px;
             border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 700;
@@ -443,43 +499,31 @@
         }
 
         .footer-info {
-            flex: 1;
-            min-width: 240px;
+            min-width: 0;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 4px 10px;
-            font-size: 0.78rem;
-            color: var(--text-muted);
             text-align: center;
-            line-height: 1.3;
+            line-height: 1.25;
+            gap: 2px;
         }
 
-        .footer-info strong {
+        .footer-line-1 {
+            font-size: 0.78rem;
+            font-weight: 700;
             color: var(--text-main);
         }
 
-        .footer-divider {
-            color: var(--border-color);
-            font-weight: 700;
-        }
-
-        .footer-stats {
-            color: var(--text-main);
-            font-weight: 700;
-            white-space: nowrap;
+        .footer-line-2 {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text-muted);
         }
 
         /* =====================================================================
            7. SWITCH ON/OFF MODE NILAI (NILAI ASLI VS NILAI JADI)
            ===================================================================== */
-        .footer-right {
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-        }
-
         .score-switch-wrap {
             display: inline-flex;
             align-items: center;
@@ -487,6 +531,7 @@
             background: var(--surface-soft);
             border: 1px solid var(--border-color);
             padding: 4px 11px;
+            height: 30px;
             border-radius: 999px;
             user-select: none;
         }
@@ -511,6 +556,7 @@
             width: 38px;
             height: 20px;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .switch-control input {
@@ -549,25 +595,79 @@
         }
 
         /* =====================================================================
-           8. RESPONSIF UNTUK LAYAR HP / TABLET
+           8. TOOLTIP POPUP SINGKAT DI KANAN BAWAH (SAAT KLIK SWITCH / TEMA)
+           ===================================================================== */
+        .footer-tooltip {
+            position: fixed;
+            right: 14px;
+            bottom: 62px;
+            z-index: 999;
+            background: var(--tooltip-bg);
+            color: var(--tooltip-text);
+            border: 1px solid var(--tooltip-border);
+            border-radius: 10px;
+            padding: 8px 13px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            max-width: calc(100vw - 28px);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .footer-tooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =====================================================================
+           9. RESPONSIF KHUSUS LAYAR HP / MOBILE VIEW (HEADER & FOOTER TERKUNCI)
            ===================================================================== */
         @media (max-width: 768px) {
-            body {
-                padding: 8px;
-                gap: 8px;
+            html, body {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                height: 100dvh;
+                max-height: 100dvh;
+                overflow: hidden;
             }
+            body {
+                padding: 6px;
+                gap: 6px;
+            }
+            /* Header mobile terkunci di atas, 3 bagian rapi: Back | Judul+Deskripsi | Export */
             .page-header {
-                padding: 10px 12px;
+                padding: 8px 10px;
+                gap: 8px;
+                border-radius: 10px;
+                grid-template-columns: auto minmax(0, 1fr) auto;
             }
             .page-header h1 {
-                font-size: 1rem;
+                font-size: 0.88rem;
+                line-height: 1.2;
             }
             .page-header p {
-                font-size: 0.75rem;
+                font-size: 0.69rem;
+                margin-top: 2px;
+                line-height: 1.2;
             }
-            button {
-                padding: 6px 10px;
-                font-size: 0.78rem;
+            .page-header button {
+                padding: 7px 10px;
+                font-size: 0.74rem;
+                gap: 4px;
+                border-radius: 8px;
+            }
+            .btn-icon-svg {
+                width: 14px;
+                height: 14px;
+            }
+            .card {
+                padding: 6px;
+                border-radius: 10px;
             }
             .col-no {
                 width: 36px;
@@ -585,18 +685,71 @@
                 min-width: 74px;
                 max-width: 74px;
             }
+
+            /* Footer mobile terkunci di bawah: Icon Tema (Kiri) | Info 2 Baris (Tengah) | Switch (Kanan) */
             .page-footer {
-                padding: 6px 10px;
-                justify-content: center;
-                gap: 6px 10px;
+                display: grid;
+                grid-template-columns: 48px minmax(0, 1fr) 48px;
+                align-items: center;
+                gap: 8px;
+                padding: 7px 10px;
+                border-radius: 10px;
             }
+            /* Tombol tema hanya icon bulan/matahari tanpa teks, ukuran sama persis dengan switch */
+            .theme-toggle-btn {
+                width: 48px;
+                height: 28px;
+                padding: 0;
+                border-radius: 999px;
+                gap: 0;
+            }
+            .theme-toggle-btn .theme-text {
+                display: none;
+            }
+            .theme-toggle-btn .theme-icon {
+                font-size: 0.96rem;
+                line-height: 1;
+            }
+            /* Info singkat 2 baris di tengah */
             .footer-info {
-                order: 3;
-                width: 100%;
+                gap: 1px;
+            }
+            .footer-line-1 {
                 font-size: 0.72rem;
             }
-            .footer-divider {
+            .footer-line-2 {
+                font-size: 0.66rem;
+            }
+            /* Switch hanya tombolnya saja tanpa teks, ukuran sama persis (48x28) */
+            .score-switch-wrap {
+                padding: 0;
+                height: 28px;
+                background: transparent;
+                border: none;
+                gap: 0;
+            }
+            .switch-label {
                 display: none;
+            }
+            .switch-control {
+                width: 48px;
+                height: 28px;
+            }
+            .switch-slider::before {
+                height: 22px;
+                width: 22px;
+                left: 3px;
+                top: 3px;
+            }
+            .switch-control input:checked + .switch-slider::before {
+                transform: translateX(20px);
+            }
+            /* Posisi tooltip kanan bawah tepat di atas footer */
+            .footer-tooltip {
+                right: 10px;
+                bottom: 58px;
+                font-size: 0.74rem;
+                padding: 7px 11px;
             }
         }
     </style>
@@ -605,18 +758,34 @@
 
     <!-- =======================================================================
          BAGIAN 1: HEADER HALAMAN LEGGER (TERKUNCI DI ATAS)
+         Kiri: Tombol Back Hijau | Tengah: Judul Menyala & Deskripsi | Kanan: Tombol Export Hijau
          ======================================================================= -->
     <header class="page-header">
-        <div>
-            <h1 id="leggerTitle">Legger Nilai Kelas ... Tahun ... Semester ...</h1>
+        <div class="header-left">
+            <button type="button" class="btn-success" onclick="window.location.href='guru_dashboard.html'" title="Kembali ke Dashboard Guru">
+                <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"></path>
+                    <path d="M12 19l-7-7 7-7"></path>
+                </svg>
+                <span>Back</span>
+            </button>
+        </div>
+
+        <div class="header-center">
+            <h1 id="leggerTitle">Legger ...</h1>
             <p id="leggerSubtitle">Memuat informasi sekolah dan wali kelas...</p>
         </div>
-        <div class="header-actions">
-            <button type="button" class="btn-outline" onclick="window.location.href='guru_dashboard.html'">
-                ← Kembali ke Dashboard
-            </button>
-            <button type="button" class="btn-success" id="btnExportExcel" disabled onclick="exportLeggerToXlsx()">
-                📥 Export Excel (.xlsx)
+
+        <div class="header-right">
+            <button type="button" class="btn-success" id="btnExportExcel" disabled onclick="exportLeggerToXlsx()" title="Export Legger Excel (.xlsx) Siap Cetak">
+                <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                    <line x1="15" y1="3" x2="15" y2="21"></line>
+                </svg>
+                <span>Export</span>
             </button>
         </div>
     </header>
@@ -639,26 +808,26 @@
     </main>
 
     <!-- =======================================================================
-         BAGIAN 3: FOOTER HALAMAN (GANTI TEMA, KETERANGAN, STATS, SWITCH NILAI)
+         BAGIAN 3: FOOTER HALAMAN (TERKUNCI DI BAWAH)
+         Kiri: Tombol Tema (Icon) | Tengah: Keterangan 2 Baris | Kanan: Switch Nilai Asli/Jadi
          ======================================================================= -->
     <footer class="page-footer">
         <div class="footer-left">
-            <button type="button" class="theme-toggle-btn" id="btnThemeToggle" onclick="toggleTheme()">
-                <span id="themeIcon">☀️</span>
-                <span id="themeText">Mode Terang</span>
+            <button type="button" class="theme-toggle-btn" id="btnThemeToggle" onclick="toggleTheme()" title="Ganti Tema (Mode Gelap / Mode Terang)" aria-label="Ganti Tema">
+                <span id="themeIcon" class="theme-icon">☀️</span>
+                <span id="themeText" class="theme-text">Mode Terang</span>
             </button>
         </div>
 
         <div class="footer-info">
-            <span>ℹ️ Nilai yang ditampilkan pada legger ini <strong>hanya nilai yang sudah di-Finalisasi</strong> oleh masing-masing guru mata pelajaran.</span>
-            <span class="footer-divider">|</span>
-            <span class="footer-stats" id="leggerStats">Memuat statistik...</span>
+            <div class="footer-line-1">Nilai diatas sudah difinalisasi</div>
+            <div class="footer-line-2" id="leggerStats">Jumlah siswa = 0 - Finalisasi = 0/0 mapel</div>
         </div>
 
         <div class="footer-right">
             <div class="score-switch-wrap" title="Ganti tampilan antara Nilai Asli dan Nilai Jadi">
                 <span class="switch-label" id="labelNilaiAsli" onclick="setScoreMode('asli')">Nilai Asli</span>
-                <label class="switch-control" aria-label="Switch Nilai Asli atau Nilai Jadi">
+                <label class="switch-control" aria-label="Switch Nilai Asli atau Nilai Jadi" title="Ganti Nilai Asli / Nilai Jadi">
                     <input type="checkbox" id="toggleScoreMode" checked onchange="onScoreModeToggle(this)">
                     <span class="switch-slider"></span>
                 </label>
@@ -667,9 +836,12 @@
         </div>
     </footer>
 
+    <!-- TOOLTIP POPUP KANAN BAWAH (MUNCUL BEBERAPA DETIK SAAT TOMBOL DIKLIK) -->
+    <div id="footerTooltip" class="footer-tooltip" role="status" aria-live="polite"></div>
+
 <script>
     // =========================================================================
-    // 1. INISIALISASI TEMA, SUPABASE & STATE APLIKASI
+    // 1. INISIALISASI TEMA, TOOLTIP, SUPABASE & STATE APLIKASI
     // =========================================================================
     function getSupabaseClient() {
         if (typeof supabaseClient !== 'undefined' && supabaseClient) return supabaseClient;
@@ -708,6 +880,20 @@
         }
     };
 
+    let footerTooltipTimer = null;
+
+    // Menampilkan tooltip keterangan singkat di kanan bawah selama beberapa detik
+    function showFooterTooltip(message, durationMs = 2800) {
+        const el = document.getElementById('footerTooltip');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('show');
+        if (footerTooltipTimer) clearTimeout(footerTooltipTimer);
+        footerTooltipTimer = setTimeout(() => {
+            el.classList.remove('show');
+        }, durationMs);
+    }
+
     function applyTheme(theme) {
         const valid = theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', valid);
@@ -715,10 +901,16 @@
         localStorage.setItem('theme', valid);
         document.getElementById('themeIcon').textContent = valid === 'dark' ? '☀️' : '🌙';
         document.getElementById('themeText').textContent = valid === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+        const btnTheme = document.getElementById('btnThemeToggle');
+        if (btnTheme) {
+            btnTheme.title = valid === 'dark' ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap';
+        }
     }
 
     function toggleTheme() {
-        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        showFooterTooltip(nextTheme === 'dark' ? '🌙 Tema: Mode Gelap' : '☀️ Tema: Mode Terang', 2400);
     }
 
     function escapeHtml(str) {
@@ -867,12 +1059,7 @@
 
     // =========================================================================
     // 3. RUMUS PERHITUNGAN NILAI ASLI & NILAI JADI (PENGKATROLAN KETAT)
-    //    100% IDENTIK DENGAN recalculateAllScores() DI HALAMAN INPUT NILAI:
-    //    - Langkah 1: Nilai Asli muncul HANYA jika minimal 1 UH, PSTS, dan PSAS terisi.
-    //    - Langkah 2: Pengkatrolan ketat per mapel memakai nilai_min & nilai_max mapel tersebut.
-    //                 Nilai di atas targetMax TIDAK ikut dikatrol (dipertahankan apa adanya).
-    //                 Katrol hanya diterapkan jika actualMin < targetMin.
-    //    - Langkah 3: Tambahkan Nilai Tambahan (TAMBAHAN) ke Nilai Katrol, lalu clamp [0, scaleMax].
+    //    100% IDENTIK DENGAN recalculateAllScores() DI HALAMAN INPUT NILAI
     // =========================================================================
     function computeMapelScoresForClass(mapel, students, allGrades, allCps, assignment, tingkat) {
         const { bobot_uh, bobot_psts, bobot_psas, nilai_min, nilai_max } = mapel.config;
@@ -1003,7 +1190,7 @@
     }
 
     // =========================================================================
-    // 4. KONTROL SWITCH NILAI ASLI / NILAI JADI
+    // 4. KONTROL SWITCH NILAI ASLI / NILAI JADI + TOOLTIP KANAN BAWAH
     // =========================================================================
     function updateSwitchUI() {
         const isJadi = leggerState.scoreMode === 'jadi';
@@ -1012,18 +1199,27 @@
         document.getElementById('labelNilaiJadi').classList.toggle('active', isJadi);
     }
 
+    function notifyScoreModeTooltip() {
+        const msg = leggerState.scoreMode === 'jadi'
+            ? 'Tampilan aktif: Nilai Jadi (Hasil Katrol)'
+            : 'Tampilan aktif: Nilai Asli (Murni)';
+        showFooterTooltip(msg, 2800);
+    }
+
     function setScoreMode(mode) {
         const nextMode = mode === 'asli' ? 'asli' : 'jadi';
-        if (leggerState.scoreMode === nextMode) return;
+        const changed = leggerState.scoreMode !== nextMode;
         leggerState.scoreMode = nextMode;
         updateSwitchUI();
-        recalculateAndRender();
+        if (changed) recalculateAndRender();
+        notifyScoreModeTooltip();
     }
 
     function onScoreModeToggle(checkbox) {
         leggerState.scoreMode = checkbox.checked ? 'jadi' : 'asli';
         updateSwitchUI();
         recalculateAndRender();
+        notifyScoreModeTooltip();
     }
 
     // =========================================================================
@@ -1097,13 +1293,19 @@
             const allMapels = mapelsData || [];
             const tingkat = rombelData?.tingkat ?? '';
 
-            // Set Judul Legger
+            // Set Judul & Deskripsi Header sesuai format baru:
+            // Judul: "Legger [namarombel] [tahun] [semester]"
+            // Deskripsi: "Nama Sekolah - Nama Walas"
+            const rombelName = rombelData?.name || '-';
             const tahunText = ctx.academic_year_name || '20../20..';
             const semText = ctx.semester_name || '...';
+            const schoolName = ctx.school_name || 'Sekolah';
+            const walasName = ctx.guru_name || ctx.display_name || '-';
+
             document.getElementById('leggerTitle').textContent =
-                `Legger Nilai Kelas ${rombelData?.name || '-'} Tahun ${tahunText} Semester ${semText}`;
+                `Legger ${rombelName} ${tahunText} ${semText}`;
             document.getElementById('leggerSubtitle').textContent =
-                `${ctx.school_name || ''} • Wali Kelas: ${ctx.guru_name || ctx.display_name || '-'}`;
+                `${schoolName} - ${walasName}`;
 
             // Filter assignment pada semester aktif
             const classAssignments = (assignData || []).filter(a => !semId || !a.semester_id || a.semester_id === semId);
@@ -1170,9 +1372,9 @@
                 );
             });
 
-            // Render Statistik di Footer
+            // Render Statistik di Footer Baris ke-2 sesuai format yang diminta
             document.getElementById('leggerStats').textContent =
-                `Total Siswa: ${leggerState.students.length} • Mapel Finalisasi: ${leggerState.finalizedMapelIds.size} / ${leggerState.mapels.length}`;
+                `Jumlah siswa = ${leggerState.students.length} - Finalisasi = ${leggerState.finalizedMapelIds.size}/${leggerState.mapels.length} mapel`;
 
             // Render tabel sesuai mode aktif (default: Nilai Jadi)
             recalculateAndRender();
@@ -1382,16 +1584,338 @@
     }
 
     // =========================================================================
-    // 8. EXPORT LEGGER KE EXCEL (.XLSX) SESUAI MODE NILAI AKTIF
+    // 8. EXPORT LEGGER KE EXCEL (.XLSX) SIAP CETAK (MODE PORTRAIT + TTD KS & WALAS)
     // =========================================================================
-    function exportLeggerToXlsx() {
+    function formatTanggalIndonesia(dateObj) {
+        const bulan = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        return `${dateObj.getDate()} ${bulan[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
+    async function exportLeggerToXlsx() {
+        const ctx = leggerState.context || {};
+        const rombelName = leggerState.rombel?.name || '-';
+        const schoolName = ctx.school_name || '-';
+        const tahunText = ctx.academic_year_name || '20../20..';
+        const semText = ctx.semester_name || '-';
+        const walasName = ctx.guru_name || ctx.display_name || '........................................';
+        const ksName = ctx.kepala_sekolah || ctx.nama_ks || leggerState.varGlobal?.kepala_sekolah || '( ........................................ )';
+        const ksNip = ctx.nip_ks || leggerState.varGlobal?.nip_ks || '...................................';
+        const walasNip = ctx.nip_guru || ctx.nip || '...................................';
+        const modeLabel = leggerState.scoreMode === 'jadi' ? 'Nilai Jadi' : 'Nilai Asli';
+        const tanggalCetak = formatTanggalIndonesia(new Date());
+
+        const safeKelas = String(rombelName || 'Kelas').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const safeMode = leggerState.scoreMode === 'jadi' ? 'Nilai_Jadi' : 'Nilai_Asli';
+        const fileName = `Legger_Nilai_${safeKelas}_${safeMode}.xlsx`;
+
+        // Gunakan ExcelJS untuk hasil .xlsx SIAP CETAK penuh (Mode Portrait, Border, Styling, TTD KS & Walas)
+        if (typeof ExcelJS !== 'undefined') {
+            try {
+                const btn = document.getElementById('btnExportExcel');
+                if (btn) btn.disabled = true;
+
+                const wb = new ExcelJS.Workbook();
+                wb.creator = 'Sistem Nilai Pro';
+                wb.created = new Date();
+
+                const ws = wb.addWorksheet('Legger Nilai', {
+                    views: [{ showGridLines: true }]
+                });
+
+                const mapels = leggerState.mapels;
+                const totalCols = 2 + mapels.length + 3; // No, Nama, Mapels..., Jumlah, Rata-rata, Peringkat
+                const scoreNumFmt = leggerState.decimalPlaces === 2
+                    ? '0.00'
+                    : (leggerState.decimalPlaces === 1 ? '0.0' : '0');
+
+                const thinBorder = {
+                    top: { style: 'thin', color: { argb: 'FF334155' } },
+                    left: { style: 'thin', color: { argb: 'FF334155' } },
+                    bottom: { style: 'thin', color: { argb: 'FF334155' } },
+                    right: { style: 'thin', color: { argb: 'FF334155' } }
+                };
+
+                // -------------------------------------------------------------
+                // A. JUDUL & IDENTITAS LENGKAP DI BAGIAN ATAS (SIAP CETAK)
+                // -------------------------------------------------------------
+                const titleRow = ws.addRow(['LEGGER NILAI']);
+                ws.mergeCells(1, 1, 1, totalCols);
+                titleRow.height = 26;
+                titleRow.getCell(1).font = { name: 'Calibri', size: 15, bold: true, color: { argb: 'FF0F172A' } };
+                titleRow.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+
+                const subTitleRow = ws.addRow([String(schoolName).toUpperCase()]);
+                ws.mergeCells(2, 1, 2, totalCols);
+                subTitleRow.height = 20;
+                subTitleRow.getCell(1).font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E293B' } };
+                subTitleRow.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+
+                ws.addRow([]).height = 8;
+
+                // Metadata Identitas Lengkap: Sekolah, Kelas, Tahun Ajaran, Semester, Wali Kelas, Mode Nilai
+                const metaItems = [
+                    ['Nama Sekolah', `: ${schoolName}`],
+                    ['Kelas / Rombel', `: ${rombelName}`],
+                    ['Tahun Ajaran', `: ${tahunText}`],
+                    ['Semester', `: ${semText}`],
+                    ['Wali Kelas', `: ${walasName}`],
+                    ['Jenis Nilai', `: ${modeLabel}`]
+                ];
+
+                metaItems.forEach(([label, value]) => {
+                    const row = ws.addRow([label, '', value]);
+                    const rNum = row.number;
+                    row.height = 18;
+                    ws.mergeCells(rNum, 1, rNum, 2);
+                    ws.mergeCells(rNum, 3, rNum, totalCols);
+                    row.getCell(1).font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF0F172A' } };
+                    row.getCell(1).alignment = { horizontal: 'left', vertical: 'middle' };
+                    row.getCell(3).font = { name: 'Calibri', size: 10, bold: false, color: { argb: 'FF0F172A' } };
+                    row.getCell(3).alignment = { horizontal: 'left', vertical: 'middle' };
+                });
+
+                ws.addRow([]).height = 8;
+
+                // -------------------------------------------------------------
+                // B. HEADER TABEL LEGGER
+                // -------------------------------------------------------------
+                const headerValues = [
+                    'No',
+                    'Nama Siswa',
+                    ...mapels.map(m => {
+                        const isFin = leggerState.finalizedMapelIds.has(m.id);
+                        return isFin ? `${m.displayCode}\nKKM ${m.kkm}` : `${m.displayCode}\n(Belum Final)`;
+                    }),
+                    'Jumlah\nNilai',
+                    'Rata-rata',
+                    'Peringkat'
+                ];
+
+                const headerRow = ws.addRow(headerValues);
+                const headerRowNum = headerRow.number;
+                headerRow.height = 32;
+
+                for (let c = 1; c <= totalCols; c++) {
+                    const cell = headerRow.getCell(c);
+                    cell.font = { name: 'Calibri', size: 9.5, bold: true, color: { argb: 'FF0F172A' } };
+                    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDCE6F1' } };
+                    cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+                    cell.border = thinBorder;
+                }
+
+                // -------------------------------------------------------------
+                // C. BARIS DATA SISWA
+                // -------------------------------------------------------------
+                leggerState.rows.forEach(r => {
+                    const rowVals = [
+                        r.no,
+                        r.full_name,
+                        ...mapels.map(m => (r.scores[m.id] !== null && r.scores[m.id] !== undefined) ? Number(r.scores[m.id]) : '-'),
+                        r.countedMapels > 0 ? Number(r.totalScore) : '-',
+                        r.countedMapels > 0 ? Number(r.avgScore) : '-',
+                        r.rank
+                    ];
+                    const dataRow = ws.addRow(rowVals);
+                    dataRow.height = 20;
+
+                    const isTopRank = r.rank === 1 || r.rank === 2 || r.rank === 3;
+                    const rankBgArgb = r.rank === 1 ? 'FFFEF9C3' : (r.rank === 2 ? 'FFF1F5F9' : (r.rank === 3 ? 'FFFFEDD5' : null));
+
+                    for (let c = 1; c <= totalCols; c++) {
+                        const cell = dataRow.getCell(c);
+                        cell.border = thinBorder;
+                        cell.font = { name: 'Calibri', size: 9.5, bold: isTopRank || c >= totalCols - 2, color: { argb: 'FF0F172A' } };
+                        cell.alignment = { horizontal: c === 2 ? 'left' : 'center', vertical: 'middle' };
+
+                        if (rankBgArgb) {
+                            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: rankBgArgb } };
+                        }
+
+                        // Styling khusus kolom mapel (format angka & penanda merah di bawah KKM)
+                        if (c >= 3 && c <= 2 + mapels.length) {
+                            const mapelObj = mapels[c - 3];
+                            const scoreVal = r.scores[mapelObj.id];
+                            if (scoreVal !== null && scoreVal !== undefined) {
+                                cell.numFmt = scoreNumFmt;
+                                if (Number(scoreVal) < Number(mapelObj.kkm)) {
+                                    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEE2E2' } };
+                                    cell.font = { name: 'Calibri', size: 9.5, bold: true, color: { argb: 'FFB91C1C' } };
+                                }
+                            } else {
+                                cell.font = { name: 'Calibri', size: 9, italic: true, color: { argb: 'FF64748B' } };
+                            }
+                        } else if (c === totalCols - 2 && r.countedMapels > 0) {
+                            cell.numFmt = '0.##';
+                        } else if (c === totalCols - 1 && r.countedMapels > 0) {
+                            cell.numFmt = '0.00';
+                        }
+                    }
+                });
+
+                // -------------------------------------------------------------
+                // D. BARIS REKAP BAWAH (JUMLAH NILAI & RATA-RATA NILAI)
+                // -------------------------------------------------------------
+                const { summary } = leggerState;
+                const jumlahRow = ws.addRow([
+                    'Jumlah Nilai',
+                    '',
+                    ...mapels.map(m => summary.perMapelTotal[m.id] !== null && summary.perMapelTotal[m.id] !== undefined ? Number(summary.perMapelTotal[m.id]) : '-'),
+                    summary.grandTotal !== null ? Number(summary.grandTotal) : '-',
+                    '-',
+                    '-'
+                ]);
+                ws.mergeCells(jumlahRow.number, 1, jumlahRow.number, 2);
+                jumlahRow.height = 21;
+
+                const rataRow = ws.addRow([
+                    'Rata-rata Nilai',
+                    '',
+                    ...mapels.map(m => summary.perMapelAvg[m.id] !== null && summary.perMapelAvg[m.id] !== undefined ? Number(summary.perMapelAvg[m.id]) : '-'),
+                    summary.avgOfTotals !== null ? Number(summary.avgOfTotals) : '-',
+                    summary.overallAvg !== null ? Number(summary.overallAvg) : '-',
+                    '-'
+                ]);
+                ws.mergeCells(rataRow.number, 1, rataRow.number, 2);
+                rataRow.height = 21;
+
+                [jumlahRow, rataRow].forEach((sRow, idx) => {
+                    for (let c = 1; c <= totalCols; c++) {
+                        const cell = sRow.getCell(c);
+                        cell.border = thinBorder;
+                        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
+                        cell.font = { name: 'Calibri', size: 9.5, bold: true, color: { argb: 'FF0F172A' } };
+                        cell.alignment = { horizontal: c <= 2 ? 'right' : 'center', vertical: 'middle' };
+                        if (c >= 3 && typeof cell.value === 'number') {
+                            cell.numFmt = idx === 0 ? '0.##' : '0.00';
+                        }
+                    }
+                });
+
+                // Catatan ringkas di bawah tabel
+                const noteRow = ws.addRow([
+                    `* Nilai diatas sudah difinalisasi (${modeLabel}). Jumlah siswa = ${leggerState.students.length} - Finalisasi = ${leggerState.finalizedMapelIds.size}/${mapels.length} mapel.`
+                ]);
+                ws.mergeCells(noteRow.number, 1, noteRow.number, totalCols);
+                noteRow.height = 16;
+                noteRow.getCell(1).font = { name: 'Calibri', size: 8.5, italic: true, color: { argb: 'FF475569' } };
+                noteRow.getCell(1).alignment = { horizontal: 'left', vertical: 'middle' };
+
+                ws.addRow([]).height = 14;
+
+                // -------------------------------------------------------------
+                // E. BLOK TANDA TANGAN (TTD KS SEBELAH KIRI & TTD WALAS SEBELAH KANAN)
+                // -------------------------------------------------------------
+                const leftStart = 1;
+                const leftEnd = Math.max(2, Math.floor(totalCols * 0.4));
+                const rightSpan = Math.max(3, Math.floor(totalCols * 0.38));
+                const rightStart = Math.max(leftEnd + 1, totalCols - rightSpan + 1);
+                const rightEnd = totalCols;
+
+                const ttdRowsSpec = [
+                    { left: 'Mengetahui,', right: `........................, ${tanggalCetak}`, height: 18, bold: false, underline: false },
+                    { left: 'Kepala Sekolah,', right: `Wali Kelas ${rombelName},`, height: 18, bold: false, underline: false },
+                    { left: '', right: '', height: 18, bold: false, underline: false },
+                    { left: '', right: '', height: 18, bold: false, underline: false },
+                    { left: '', right: '', height: 18, bold: false, underline: false },
+                    { left: ksName, right: walasName, height: 19, bold: true, underline: true },
+                    { left: `NIP. ${ksNip}`, right: `NIP. ${walasNip}`, height: 18, bold: false, underline: false }
+                ];
+
+                ttdRowsSpec.forEach(spec => {
+                    const row = ws.addRow([]);
+                    const rNum = row.number;
+                    row.height = spec.height;
+
+                    ws.mergeCells(rNum, leftStart, rNum, leftEnd);
+                    ws.mergeCells(rNum, rightStart, rNum, rightEnd);
+
+                    const leftCell = row.getCell(leftStart);
+                    leftCell.value = spec.left;
+                    leftCell.font = {
+                        name: 'Calibri',
+                        size: 10,
+                        bold: spec.bold,
+                        underline: spec.underline,
+                        color: { argb: 'FF0F172A' }
+                    };
+                    leftCell.alignment = { horizontal: 'center', vertical: 'middle' };
+
+                    const rightCell = row.getCell(rightStart);
+                    rightCell.value = spec.right;
+                    rightCell.font = {
+                        name: 'Calibri',
+                        size: 10,
+                        bold: spec.bold,
+                        underline: spec.underline,
+                        color: { argb: 'FF0F172A' }
+                    };
+                    rightCell.alignment = { horizontal: 'center', vertical: 'middle' };
+                });
+
+                // -------------------------------------------------------------
+                // F. LEBAR KOLOM PROPORSIONAL & PENGATURAN CETAK MODE PORTRAIT
+                // -------------------------------------------------------------
+                const maxNameLen = leggerState.rows.reduce((max, r) => Math.max(max, String(r.full_name || '').length), 16);
+                ws.getColumn(1).width = 5.5;
+                ws.getColumn(2).width = Math.min(34, Math.max(22, maxNameLen + 3));
+                for (let i = 0; i < mapels.length; i++) {
+                    ws.getColumn(3 + i).width = 9;
+                }
+                ws.getColumn(totalCols - 2).width = 10.5;
+                ws.getColumn(totalCols - 1).width = 9.5;
+                ws.getColumn(totalCols).width = 9.5;
+
+                // Pengaturan cetak siap print: Mode Portrait, A4, Fit semua kolom dalam 1 lebar halaman
+                ws.pageSetup = {
+                    paperSize: 9, // A4
+                    orientation: 'portrait',
+                    fitToPage: true,
+                    fitToWidth: 1,
+                    fitToHeight: 0,
+                    horizontalCentered: true,
+                    printTitlesRow: `${headerRowNum}:${headerRowNum}`,
+                    margins: {
+                        left: 0.35,
+                        right: 0.35,
+                        top: 0.45,
+                        bottom: 0.45,
+                        header: 0.2,
+                        footer: 0.2
+                    }
+                };
+
+                const buffer = await wb.xlsx.writeBuffer();
+                const blob = new Blob([buffer], {
+                    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+                showFooterTooltip('File Excel siap cetak (Portrait) berhasil diunduh', 3000);
+                return;
+            } catch (err) {
+                console.error('Gagal export dengan ExcelJS, mencoba fallback SheetJS:', err);
+            } finally {
+                const btn = document.getElementById('btnExportExcel');
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        // Fallback SheetJS apabila CDN ExcelJS tidak tersedia
         if (typeof XLSX === 'undefined') {
             alert('Library Export Excel belum termuat. Periksa koneksi internet Anda.');
             return;
         }
 
-        const modeLabel = leggerState.scoreMode === 'jadi' ? 'Nilai Jadi' : 'Nilai Asli';
-        const titleText = `${document.getElementById('leggerTitle').textContent} (${modeLabel})`;
         const headerRow = [
             'No',
             'Nama Siswa',
@@ -1431,23 +1955,44 @@
             ''
         ];
 
+        const totalCols = headerRow.length;
+        const rightColIdx = Math.max(2, totalCols - 3);
+        const makeTtdRow = (leftText, rightText) => {
+            const arr = new Array(totalCols).fill('');
+            arr[1] = leftText;
+            arr[rightColIdx] = rightText;
+            return arr;
+        };
+
         const aoa = [
-            [titleText],
-            [document.getElementById('leggerSubtitle').textContent],
+            ['LEGGER NILAI'],
+            [String(schoolName).toUpperCase()],
+            [],
+            ['Nama Sekolah', '', `: ${schoolName}`],
+            ['Kelas / Rombel', '', `: ${rombelName}`],
+            ['Tahun Ajaran', '', `: ${tahunText}`],
+            ['Semester', '', `: ${semText}`],
+            ['Wali Kelas', '', `: ${walasName}`],
+            ['Jenis Nilai', '', `: ${modeLabel}`],
             [],
             headerRow,
             ...dataRows,
             jumlahRow,
-            rataRow
+            rataRow,
+            [],
+            makeTtdRow('Mengetahui,', `........................, ${tanggalCetak}`),
+            makeTtdRow('Kepala Sekolah,', `Wali Kelas ${rombelName},`),
+            [],
+            [],
+            [],
+            makeTtdRow(ksName, walasName),
+            makeTtdRow(`NIP. ${ksNip}`, `NIP. ${walasNip}`)
         ];
 
         const ws = XLSX.utils.aoa_to_sheet(aoa);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'Legger Nilai');
-
-        const safeKelas = (leggerState.rombel?.name || 'Kelas').replace(/[^a-zA-Z0-9_-]/g, '_');
-        const safeMode = leggerState.scoreMode === 'jadi' ? 'Nilai_Jadi' : 'Nilai_Asli';
-        XLSX.writeFile(wb, `Legger_Nilai_${safeKelas}_${safeMode}.xlsx`);
+        XLSX.writeFile(wb, fileName);
     }
 </script>
 </body>
