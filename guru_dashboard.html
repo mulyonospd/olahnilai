@@ -683,11 +683,20 @@
             transform: none;
         }
 
-        /* Kotak QR & Nomor Donasi pada Modal Traktir Kopi */
+        /* KETERANGAN: Z-index Popup Traktir Kopi lebih tinggi agar tampil di atas popup Unduh Rekap */
+        #traktirKopiModal {
+            z-index: 1200;
+        }
+
+        /* Kotak QR & Nomor Donasi pada Modal Traktir Kopi (Support semua layar HP & Laptop) */
         .traktir-modal-card {
             max-width: 400px;
-            padding: 24px;
+            width: 100%;
+            max-height: 90vh;
+            padding: 22px;
             text-align: center;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .traktir-qr-box {
@@ -698,8 +707,31 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
+            max-width: 100%;
             box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
             margin: 10px auto;
+        }
+
+        /* KETERANGAN: Ukuran kontainer QR adaptif agar tidak pernah hilang/terpotong di layar HP maupun Laptop */
+        #traktirQrContainer {
+            width: clamp(150px, 52vw, 190px);
+            height: clamp(150px, 52vw, 190px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        #traktirQrContainer img,
+        #traktirQrContainer canvas {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100%;
+            max-height: 100%;
+            display: block !important;
+            object-fit: contain;
         }
 
         .traktir-number-box {
@@ -804,6 +836,48 @@
             border: 1px solid var(--border-color);
             border-radius: 9px;
             padding: 9px 12px;
+        }
+
+        /* KETERANGAN: Footer Popup Unduh Rekap Nilai (1 baris rapi & proporsional di Laptop maupun HP) */
+        .unduh-rekap-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+
+        .unduh-rekap-footer .btn-unduh-back {
+            min-height: 38px;
+            padding: 8px 16px;
+            flex-shrink: 0;
+        }
+
+        .unduh-rekap-footer button.btn-traktir-kopi.btn-traktir-unduh {
+            height: 38px;
+            min-height: 38px;
+            padding: 0 18px;
+            font-size: 0.86rem;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .unduh-rekap-footer .btn-unduh-excel {
+            min-height: 38px;
+            padding: 8px 16px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .unduh-excel-full {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .unduh-excel-short {
+            display: none;
         }
 
         @keyframes modalPop {
@@ -1449,11 +1523,67 @@
                 padding: 0 9px;
                 font-size: 0.72rem;
             }
+            /* KETERANGAN: Penyesuaian proporsional modal Traktir Kopi di layar HP */
+            .traktir-modal-card {
+                padding: 16px 14px;
+                max-height: 92vh;
+            }
+            .traktir-qr-box {
+                padding: 10px;
+                margin: 8px auto;
+            }
+            .traktir-number-box {
+                padding: 8px 10px;
+                gap: 8px;
+            }
+            /* KETERANGAN: Footer Popup Unduh Rekap tetap 1 baris proporsional di layar HP */
+            .unduh-rekap-footer {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .unduh-rekap-footer .btn-unduh-back,
+            .unduh-rekap-footer button.btn-traktir-kopi.btn-traktir-unduh,
+            .unduh-rekap-footer .btn-unduh-excel {
+                height: 36px;
+                min-height: 36px;
+                font-size: 0.8rem;
+                padding: 0 12px;
+            }
             .toast {
                 bottom: 54px;
                 right: 10px;
                 left: 10px;
                 max-width: none;
+            }
+        }
+
+        /* KETERANGAN: Pada layar HP sempit, tombol Unduh Excel diringkas menjadi "Unduh" tanpa ikon agar 3 tombol tetap sebaris rapi */
+        @media (max-width: 560px) {
+            .unduh-rekap-footer {
+                gap: 6px;
+                padding: 10px;
+            }
+            .unduh-rekap-footer .btn-unduh-back {
+                flex: 0 0 auto;
+                padding: 0 12px;
+                font-size: 0.78rem;
+            }
+            .unduh-rekap-footer button.btn-traktir-kopi.btn-traktir-unduh {
+                flex: 1 1 auto;
+                min-width: 0;
+                padding: 0 10px;
+                font-size: 0.78rem;
+            }
+            .unduh-rekap-footer .btn-unduh-excel {
+                flex: 0 0 auto;
+                padding: 0 14px;
+                font-size: 0.78rem;
+            }
+            .unduh-excel-full {
+                display: none;
+            }
+            .unduh-excel-short {
+                display: inline;
             }
         }
     </style>
@@ -1900,10 +2030,15 @@
                 No, Nama Siswa, Nilai UH (TP 1 – TP 10), PSTS, PSAS, Tambahan, Nilai Raport (Asli &amp; Jadi), Peringkat, dan Deskripsi.
             </div>
         </div>
-        <div class="modal-footer">
-            <button type="button" class="btn-outline" onclick="closeModal('modalUnduhRekap')">Batal</button>
-            <button type="button" class="btn-success" id="btnConfirmUnduhRekap" disabled onclick="exportSelectedRekapToExcel()">
-                📥 Unduh Excel (.xlsx)
+        <!-- KETERANGAN: Footer 1 baris proporsional: Back | Traktir Kopi (tanpa ikon + kelap-kelip halus) | Unduh Excel (.xlsx) / Unduh -->
+        <div class="modal-footer unduh-rekap-footer">
+            <button type="button" class="btn-outline btn-unduh-back" onclick="closeModal('modalUnduhRekap')">Back</button>
+            <button type="button" id="btnTraktirKopiUnduh" class="btn-traktir-kopi btn-traktir-unduh hidden" onclick="openTraktirKopiModal()" title="Dukung Pengembang Sistem Nilai Pro">
+                Traktir Kopi
+            </button>
+            <button type="button" class="btn-success btn-unduh-excel" id="btnConfirmUnduhRekap" disabled onclick="exportSelectedRekapToExcel()">
+                <span class="unduh-excel-full">💾 Unduh Excel (.xlsx)</span>
+                <span class="unduh-excel-short">Unduh</span>
             </button>
         </div>
     </div>
@@ -1922,7 +2057,8 @@
             Terima kasih telah menggunakan <strong style="color: var(--text-main);">Sistem Nilai Pro</strong>! Dukungan secangkir kopi dari Anda sangat berarti untuk pengembangan fitur dan pemeliharaan server.
         </p>
         <div class="traktir-qr-box">
-            <div id="traktirQrContainer" style="width: 190px; height: 190px; display: flex; align-items: center; justify-content: center;"></div>
+            <!-- KETERANGAN: Ukuran QR dikontrol CSS clamp() agar responsif dan tetap tampil di semua layar HP & Laptop -->
+            <div id="traktirQrContainer"></div>
         </div>
         <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">Scan QR Code di atas atau transfer melalui:</div>
         <div class="traktir-number-box">
@@ -2048,9 +2184,14 @@
         document.getElementById(id).classList.remove('active');
     }
 
-    // KETERANGAN: Tutup modal aktif saat tombol Escape ditekan
+    // KETERANGAN: Tutup modal aktif saat tombol Escape ditekan (prioritaskan modal paling atas seperti Traktir Kopi)
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
+            const traktirModal = document.getElementById('traktirKopiModal');
+            if (traktirModal && traktirModal.classList.contains('active')) {
+                traktirModal.classList.remove('active');
+                return;
+            }
             document.querySelectorAll('.modal-overlay.active').forEach(modal => {
                 modal.classList.remove('active');
             });
@@ -4320,7 +4461,7 @@
 
         const btn = document.getElementById('btnConfirmUnduhRekap');
         btn.disabled = true;
-        btn.textContent = '⏳ Menyiapkan Excel...';
+        btn.innerHTML = '<span class="unduh-excel-full">⏳ Menyiapkan Excel...</span><span class="unduh-excel-short">Proses...</span>';
 
         try {
             const workbook = new ExcelJS.Workbook();
@@ -4596,7 +4737,7 @@
             showToast('Gagal membuat file Excel: ' + (err.message || 'Error'), 'error');
         } finally {
             btn.disabled = false;
-            btn.textContent = '📥 Unduh Excel (.xlsx)';
+            btn.innerHTML = '<span class="unduh-excel-full">💾 Unduh Excel (.xlsx)</span><span class="unduh-excel-short">Unduh</span>';
             updateUnduhRekapSelectionSummary();
         }
     }
@@ -4622,54 +4763,111 @@
     // 10. FITUR TRAKTIR KOPI PENGEMBANG (KHUSUS AKUN SEKOLAH FREE)
     //     Tombol & Pop-up identik dengan halaman Admin Dashboard
     // =========================================================================
+    // KETERANGAN: Sinkronisasi visibilitas tombol Traktir Kopi di Footer Dashboard & Popup Unduh Rekap (khusus akun Free)
     function updateTraktirKopiVisibility(isFree) {
-        const btnTraktir = document.getElementById('btnTraktirKopi');
-        if (!btnTraktir) return;
-        if (isFree === true) {
-            btnTraktir.classList.remove('hidden');
-        } else {
-            btnTraktir.classList.add('hidden');
-        }
+        const traktirButtons = [
+            document.getElementById('btnTraktirKopi'),
+            document.getElementById('btnTraktirKopiUnduh')
+        ];
+        traktirButtons.forEach(btn => {
+            if (!btn) return;
+            if (isFree === true) {
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+            }
+        });
     }
 
+    // KETERANGAN: Render QR Code yang stabil di semua layar & browser HP (Android/iOS) maupun Laptop
     function renderTraktirQrCode() {
         const container = document.getElementById('traktirQrContainer');
         if (!container) return;
         const qrPayload = 'https://wa.me/6285214596325?text=' + encodeURIComponent('Halo Pengembang Sistem Nilai Pro, saya ingin traktir kopi untuk mendukung aplikasi ini.');
         container.innerHTML = '';
 
+        const appendFallbackQr = () => {
+            container.innerHTML = '';
+            const fallbackImg = document.createElement('img');
+            fallbackImg.alt = 'QR Code Traktir Kopi';
+            fallbackImg.loading = 'eager';
+            fallbackImg.decoding = 'async';
+            fallbackImg.style.width = '100%';
+            fallbackImg.style.height = '100%';
+            fallbackImg.style.display = 'block';
+            fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=${encodeURIComponent(qrPayload)}`;
+            container.appendChild(fallbackImg);
+        };
+
         if (typeof QRCode !== 'undefined') {
             try {
-                new QRCode(container, {
+                // Render di node sementara untuk menghindari bug qrcodejs Android (img kosong saat canvas disembunyikan)
+                const tempHolder = document.createElement('div');
+                new QRCode(tempHolder, {
                     text: qrPayload,
-                    width: 185,
-                    height: 185,
+                    width: 200,
+                    height: 200,
                     colorDark: '#000000',
                     colorLight: '#ffffff',
                     correctLevel: QRCode.CorrectLevel.M
                 });
-                const qrCanvas = container.querySelector('canvas');
-                const qrImg = container.querySelector('img');
-                if (qrCanvas && qrImg) {
-                    qrCanvas.style.display = 'none';
-                    qrImg.style.display = 'block';
+
+                const qrCanvas = tempHolder.querySelector('canvas');
+                if (qrCanvas) {
+                    let dataUrl = '';
+                    try {
+                        dataUrl = qrCanvas.toDataURL('image/png');
+                    } catch (e) {
+                        dataUrl = '';
+                    }
+
+                    if (dataUrl && dataUrl.startsWith('data:image/png')) {
+                        const finalImg = document.createElement('img');
+                        finalImg.alt = 'QR Code Traktir Kopi';
+                        finalImg.src = dataUrl;
+                        finalImg.style.width = '100%';
+                        finalImg.style.height = '100%';
+                        finalImg.style.display = 'block';
+                        finalImg.onerror = appendFallbackQr;
+                        container.appendChild(finalImg);
+                        return;
+                    }
+
+                    // Jika toDataURL gagal, tampilkan elemen canvas langsung
+                    qrCanvas.style.width = '100%';
+                    qrCanvas.style.height = '100%';
+                    qrCanvas.style.display = 'block';
+                    container.appendChild(qrCanvas);
+                    return;
                 }
-                return;
+
+                // Fallback jika qrcodejs merender dalam bentuk <table> atau <img>
+                const qrTableOrImg = tempHolder.querySelector('img, table');
+                if (qrTableOrImg) {
+                    qrTableOrImg.style.width = '100%';
+                    qrTableOrImg.style.height = '100%';
+                    qrTableOrImg.style.display = 'block';
+                    container.appendChild(qrTableOrImg);
+                    return;
+                }
             } catch (err) {
-                container.innerHTML = '';
+                console.warn('Gagal render QRCode lokal, beralih ke fallback API:', err);
             }
         }
-        const fallbackImg = document.createElement('img');
-        fallbackImg.alt = 'QR Code Traktir Kopi';
-        fallbackImg.width = 185;
-        fallbackImg.height = 185;
-        fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=${encodeURIComponent(qrPayload)}`;
-        container.appendChild(fallbackImg);
+
+        appendFallbackQr();
     }
 
+    // KETERANGAN: Buka modal terlebih dahulu agar container QR sudah tampil di DOM/viewport sebelum dirender
     function openTraktirKopiModal() {
-        renderTraktirQrCode();
         openModal('traktirKopiModal');
+        renderTraktirQrCode();
+        requestAnimationFrame(() => {
+            const container = document.getElementById('traktirQrContainer');
+            if (container && !container.querySelector('img, canvas, table')) {
+                renderTraktirQrCode();
+            }
+        });
     }
 
     function closeTraktirKopiModal() {
